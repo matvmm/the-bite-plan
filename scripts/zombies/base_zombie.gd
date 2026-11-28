@@ -19,6 +19,8 @@ onready var plan_points: Node2D = get_tree().current_scene.get_node_or_null("pla
 func _ready():
 	add_to_group("zombie")
 	start_position = global_position
+	
+	Global.connect("startSimulate", self, "start_movement")
 
 func _physics_process(delta):
 	if !has_target || target_queue.size() == 0: return
@@ -49,9 +51,9 @@ func _physics_process(delta):
 		# has_target = false
 
 func _unhandled_input(event):
-	if event.is_action("ui_accept"):
-		start_movement()
-		return
+#	if event.is_action("ui_accept"):
+#		start_movement()
+#		return
 	
 	if !event is InputEventMouseButton || !event.pressed: return
 	
