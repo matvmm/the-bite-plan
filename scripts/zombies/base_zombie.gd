@@ -2,8 +2,10 @@
 extends KinematicBody2D
 
 export(float) var speed = 3500.0
+export(float) var acceleration = 6.0
 export(String) var planPointScenePath = "res://scenes/plan_point.tscn"
 
+var vel: Vector2 = Vector2.ZERO
 var target_position: Vector2 = Vector2.ZERO
 var current_queue_num: int = 0
 var start_position: Vector2 = Vector2.ZERO
@@ -33,9 +35,9 @@ func _physics_process(delta):
 		return
 	
 	var dir: Vector2 = (target_position - global_position).normalized()
-	var vel: Vector2 = dir * speed * delta
+	vel = vel.linear_interpolate(dir * speed * delta, acceleration * delta)
 	
-	vel = move_and_slide(vel)
+	var vel: Vector2 = move_and_slide(vel)
 	
 	sprite.flip_h = true if vel.x < 0.0 else false
 	
@@ -46,7 +48,7 @@ func _physics_process(delta):
 	
 	# position = position.move_toward(target_position, speed * delta)
 	
-	if global_position.distance_to(target_position) < 2.0:
+	if global_position.distance_to(target_position) < 8.0:
 		current_queue_num += 1
 		# has_target = false
 
@@ -79,6 +81,7 @@ func _unhandled_input(event):
 func reset_movement():
 	has_target = false
 	current_queue_num = 0
+	vel = Vector2.ZERO
 	global_position = start_position
 
 func reset_target_queue():
@@ -89,6 +92,7 @@ func reset_target_queue():
 			i.queue_free()
 	if plan_points: plan_points.remove_line(get_instance_id())
 	current_queue_num = 0
+	vel = Vector2.ZERO
 	global_position = start_position
 
 func start_movement():
