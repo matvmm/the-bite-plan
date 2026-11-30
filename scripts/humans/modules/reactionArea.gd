@@ -13,8 +13,9 @@ export(NodePath) var targetPositionVisualPath
 
 onready var area = $Area2D
 onready var collision_shape = $Area2D/CollisionShape2D
-onready var host: Node2D = $".."
+onready var host: Node2D = get_parent()
 onready var targetPositionVisual: Node2D = get_node_or_null(targetPositionVisualPath)
+onready var movementModule: Node2D = get_node_or_null("../movementModule")
 
 
 func _ready():
@@ -23,14 +24,16 @@ func _ready():
 			reactTargetQueue.append(i.global_position)
 			i.queue_free()
 	
-	host.target_queue = reactTargetQueue.duplicate()
-	if host.has_signal("endTurn"): host.connect("endTurn", self, "_host_end_turn")
+	movementModule.target_queue = reactTargetQueue.duplicate()
+	if movementModule.has_signal("endTurn"): movementModule.connect("endTurn", self, "_host_end_turn")
 	area.connect("body_entered", self, "_on_body_entered")
 
 func _on_body_entered(body: Node2D):
 	if body.is_in_group(reactTo) && host != body:
-		if host.has_method("start_movement"):
-			host.start_movement()
+		if movementModule.has_method("start_movement"):
+			if movementModule:
+				print("s")
+				movementModule.start_movement()
 			area.monitoring = false
 
 func _host_end_turn():
