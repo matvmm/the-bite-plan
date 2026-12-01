@@ -17,3 +17,10 @@ collision_mask = 4
 shape = SubResource( 2 )
 
 [node name="targetPositionVisual" type="Node2D" parent="."]
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+cast_to = Vector2( 0, 0 )
+collision_mask = 13
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5

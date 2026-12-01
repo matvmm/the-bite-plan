@@ -29,15 +29,13 @@ func _physics_process(delta):
 	if target_queue.size()-1 >= current_queue_num:
 		target_position = target_queue[current_queue_num]
 	else:
-		print("I finished :) .")
 		emit_signal("endTurn")
-#		reset_movement()
 		return
 	
 	var dir: Vector2 = (target_position - global_position).normalized()
 	vel = vel.linear_interpolate(dir * speed, acceleration * delta)
 	
-	var vel: Vector2 = host.move_and_slide(vel)
+	vel = host.move_and_slide(vel)
 	
 	host.sprite.flip_h = true if vel.x < 0.0 else false
 	
