@@ -4,6 +4,10 @@ extends KinematicBody2D
 export(String) var planPointScenePath = "res://scenes/plan_point.tscn"
 
 var selected: bool = false
+var touch_start_pos: Vector2 = Vector2.ZERO
+var is_touching: bool = false
+var mouse_start_pos: Vector2 = Vector2.ZERO
+var is_mouse_pressing: bool = false
 
 onready var sprite = $Sprite
 
@@ -15,29 +19,56 @@ func _ready():
 	add_to_group("zombie")
 
 func _unhandled_input(event):
-#	if event.is_action("ui_accept"):
-#		start_movement()
-#		return
+	if Global.simulating: return
 	
-	if !event is InputEventMouseButton || !event.pressed: return
+	var is_click: bool = false
+	var click_pos: Vector2 = Vector2.ZERO
 	
-	if sprite.get_rect().has_point(sprite.to_local(get_global_mouse_position())):
-		if event.is_action("SET_POINT"):
-			get_tree().set_input_as_handled()
-			if selected: unselect()
-			else: select()
-			return
+	if Global.get_os() == "mobile":
+		if event is InputEventScreenTouch:
+			if event.pressed:
+				touch_start_pos = event.position
+				is_touching = true
+				return
+			else:
+				if is_touching and event.position.distance_to(touch_start_pos) < 16.0:
+					is_click = true
+					click_pos = get_canvas_transform().affine_inverse().xform(event.position)
+				is_touching = false
+	else:
+		if event is InputEventMouseButton and event.is_action("SET_POINT"):
+			if event.pressed:
+				mouse_start_pos = event.position
+				is_mouse_pressing = true
+				return
+			else:
+				if is_mouse_pressing and event.position.distance_to(mouse_start_pos) < 16.0:
+					is_click = true
+					click_pos = get_global_mouse_position()
+				is_mouse_pressing = false
 	
-	if selected && event.is_action("SET_POINT"):
-		for i in get_world_2d().direct_space_state.intersect_point(get_global_mouse_position()):
+	if !is_click: return
+	
+	if sprite.get_rect().has_point(sprite.to_local(click_pos)):
+		get_tree().set_input_as_handled()
+		if selected:
+			unselect()
+		else:
+			select()
+		return
+	
+	if selected:
+		for i in get_world_2d().direct_space_state.intersect_point(click_pos):
 			if i.collider.is_in_group("zombie"): return
 		
-		for point in get_tree().get_nodes_in_group("plan point"):
-			var local_pos = point.to_local(get_global_mouse_position())
-			if point.get_rect().has_point(local_pos):
-				if remove_target(point.global_position): return
+		for i in get_tree().get_nodes_in_group("plan point"):
+			var local_pos = i.to_local(click_pos)
+			if i.get_rect().has_point(local_pos):
+				if remove_target(i.global_position): 
+					get_tree().set_input_as_handled()
+					return
 		
-		add_target(get_global_mouse_position())
+		add_target(click_pos)
 		get_tree().set_input_as_handled()
 
 func add_target(new_target: Vector2):
