@@ -4,25 +4,57 @@ export(Vector2) var defaultZoom = zoom
 export(Vector2) var minZoom = Vector2.ONE * 0.2
 export(Vector2) var maxZoom = Vector2.ONE * 1.0
 export(float) var zoomStep = 0.1
-
-var neededZoom: Vector2 = defaultZoom
+export(float) var pinchSensitivity = 0.01
 
 onready var rem_zoom_button = $"../CanvasLayer/all/bottom/remZoomButton"
 onready var add_zoom_button = $"../CanvasLayer/all/bottom/addZoomButton"
 
-
 var is_dragging: bool = false
+var neededZoom: Vector2 = defaultZoom
+var active_touches = {}
+var prev_pinch_dist = 0.0
+
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
-		if Input.is_mouse_button_pressed(BUTTON_LEFT):
-			position -= event.relative*zoom
+		if Global.get_os() == "mobile": return 
+		
+		if Input.is_mouse_button_pressed(BUTTON_LEFT) || is_dragging:
+			position -= event.relative * zoom 
+		return
 	
-	elif event is InputEventMouseMotion && is_dragging:
-		position -= event.relative/(zoom*2.0)
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			active_touches[event.index] = event.position
+		else:
+			active_touches.erase(event.index)
+			
+		if active_touches.size() == 2:
+			var pts = active_touches.values()
+			prev_pinch_dist = pts[0].distance_to(pts[1])
+		else:
+			prev_pinch_dist = 0.0
 	
-#	elif event is InputEventScreenDrag:
-#		position -= event.relative/(zoom*2.0)
+	elif event is InputEventScreenDrag:
+		active_touches[event.index] = event.position
+		
+		if active_touches.size() == 2:
+			var pts = active_touches.values()
+			var current_dist = pts[0].distance_to(pts[1])
+			
+			if prev_pinch_dist > 0.0:
+				var dist_diff = current_dist - prev_pinch_dist
+				
+				neededZoom -= Vector2.ONE * (dist_diff * pinchSensitivity * 0.5)
+				
+				neededZoom.x = clamp(neededZoom.x, minZoom.x, maxZoom.x)
+				neededZoom.y = clamp(neededZoom.y, minZoom.y, maxZoom.y)
+				
+			prev_pinch_dist = current_dist
+			return
+		
+		elif active_touches.size() == 1:
+			position -= event.relative * zoom
 
 func _ready():
 	rem_zoom_button.connect("button_down", self, "_on_rem_zoom_button_button_down")
@@ -42,4 +74,4 @@ func _process(delta):
 	neededZoom.x = clamp(neededZoom.x, minZoom.x, maxZoom.x)
 	neededZoom.y = clamp(neededZoom.y, minZoom.y, maxZoom.y)
 	
-	zoom = lerp(zoom, neededZoom, 5*delta)
+	zoom = lerp(zoom, neededZoom, 8*delta)
