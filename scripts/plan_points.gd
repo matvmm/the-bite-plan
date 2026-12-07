@@ -35,6 +35,13 @@ func clear_all_lines():
 		lines[i].queue_free()
 	lines.clear()
 
+func renumber(zombie_id: int):
+	var n = 1
+	for i in get_children():
+		if i.is_in_group("plan point") && i.get_meta("zombie_id") == zombie_id:
+			i.set_count(n)
+			n += 1
+
 func enable_select_mode(zombie_id: int):
 	select_mode = true
 	for i in get_children():

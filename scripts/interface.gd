@@ -2,6 +2,7 @@ extends CanvasLayer
 
 onready var all_control = $all
 onready var startButton = $all/bottom/startButton
+onready var shadow_texturerect = $shadow
 
 onready var tween = $Tween
 

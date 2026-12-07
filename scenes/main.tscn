@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://scenes/zombies/base_zombie.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/humans/base_human.tscn" type="PackedScene" id=2]
@@ -26,6 +26,46 @@ radius = 4.0
 
 [sub_resource type="CircleShape2D" id=3]
 radius = 32.0
+
+[sub_resource type="Gradient" id=6]
+colors = PoolColorArray( 0, 0, 0, 0, 0, 0, 0, 1 )
+
+[sub_resource type="GradientTexture2D" id=7]
+gradient = SubResource( 6 )
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2( 0.5, 0.5 )
+fill_to = Vector2( 0.5, -1 )
+
+[sub_resource type="Shader" id=8]
+code = "shader_type canvas_item;
+
+uniform float scan_strength = 0.12;
+uniform float scan_count = 300.0;
+uniform float vignette = 0.6;
+uniform float grain = 0.04;
+
+float rand(vec2 p) {
+	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+	vec4 c = texture(SCREEN_TEXTURE, SCREEN_UV);
+	float s = 0.5 + 0.5 * sin(SCREEN_UV.y * scan_count * 6.28318);
+	c.rgb *= 1.0 - scan_strength * s;
+	float d = distance(SCREEN_UV, vec2(0.5));
+	c.rgb *= 1.0 - smoothstep(0.3, 0.85, d) * vignette;
+	c.rgb += (rand(SCREEN_UV * 500.0 + vec2(TIME)) - 0.5) * grain;
+	COLOR = vec4(c.rgb, 1.0);
+}"
+
+[sub_resource type="ShaderMaterial" id=9]
+shader = SubResource( 8 )
+shader_param/scan_strength = 0.3
+shader_param/scan_count = 300.0
+shader_param/vignette = 0.0
+shader_param/grain = 0.06
 
 [node name="main" type="Node2D"]
 
@@ -119,6 +159,20 @@ position = Vector2( -49, -8 )
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 script = ExtResource( 5 )
+
+[node name="shadow" type="TextureRect" parent="CanvasLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource( 7 )
+stretch_mode = 1
+
+[node name="shader" type="ColorRect" parent="CanvasLayer"]
+material = SubResource( 9 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color( 0, 0, 0, 1 )
 
 [node name="all" type="Control" parent="CanvasLayer"]
 anchor_right = 1.0

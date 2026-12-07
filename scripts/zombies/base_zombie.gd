@@ -80,7 +80,7 @@ func add_target(new_target: Vector2):
 		var linearray: Array = movementModule.target_queue.duplicate()
 		linearray.insert(0, movementModule.start_position)
 		plan_points.update_line(get_instance_id(), linearray)
-		plan_point.create_point(new_target, get_instance_id())
+		plan_point.create_point(new_target, get_instance_id(), movementModule.target_queue.size())
 	
 	print("Added new target point: " + str(new_target))
 
@@ -100,6 +100,7 @@ func remove_target(target: Vector2):
 			plan_points.update_line(get_instance_id(), linearray)
 		else:
 			plan_points.remove_line(get_instance_id())
+		plan_points.renumber(get_instance_id())
 	
 	print("Removed target point: " + str(target))
 	return s
