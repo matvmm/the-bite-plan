@@ -23,6 +23,7 @@ onready var timer = $Timer
 
 
 func _ready():
+	reactTargetQueue.append(host.global_position)
 	if targetPositionVisual:
 		for i in targetPositionVisual.get_children():
 			reactTargetQueue.append(i.global_position)
@@ -43,18 +44,17 @@ func _on_timer_timeout():
 			_on_body_entered(i)
 
 func _on_body_entered(body: Node2D):
-	if !reacting: return
+	if !reacting || !Global.simulating: return
 	
 	if body.is_in_group(reactTo) && host != body:
 		if !check_visibility(body): return
 		
 		if movementModule.has_method("start_movement"):
 			if movementModule:
-				print("s")
 				movementModule.start_movement()
 			reacting = false
 
-func check_visibility(body: Node2D) -> bool:
+func check_visibility(body: Node2D):
 	raycast.cast_to = raycast.to_local(body.global_position)
 	raycast.force_raycast_update()
 	if raycast.is_colliding():
@@ -64,7 +64,8 @@ func check_visibility(body: Node2D) -> bool:
 
 func _on_start_simulate():
 	timer.start()
+	reacting = true
 
 func _host_end_turn():
 	timer.stop()
-	reacting = true
+	reacting = false

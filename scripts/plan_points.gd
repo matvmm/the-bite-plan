@@ -20,6 +20,8 @@ func create_line(zombie_id: int):
 	new_line.width = 2.0
 	new_line.default_color = Color.red
 	new_line.antialiased = false
+#	new_line.texture = preload("res://sprites/other/plan_line1.png")
+#	new_line.texture_mode = Line2D.LINE_TEXTURE_TILE
 	
 	add_child(new_line)
 	new_line.set_meta("zombie_id", zombie_id)

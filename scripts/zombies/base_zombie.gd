@@ -9,6 +9,8 @@ var is_touching: bool = false
 var mouse_start_pos: Vector2 = Vector2.ZERO
 var is_mouse_pressing: bool = false
 
+var base_texture: Texture
+
 onready var sprite = $Sprite
 
 onready var plan_points: Node2D = get_tree().current_scene.get_node_or_null("plan_points")
@@ -17,6 +19,7 @@ onready var movementModule: Node2D = get_node_or_null("movementModule")
 
 func _ready():
 	add_to_group("zombie")
+	base_texture = sprite.texture
 
 func _unhandled_input(event):
 	if Global.simulating: return

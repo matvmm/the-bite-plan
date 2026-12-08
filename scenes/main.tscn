@@ -18,7 +18,14 @@ extents = Vector2( 5.5, 17 )
 [sub_resource type="GDScript" id=2]
 script/source = "extends KinematicBody2D
 
+var base_texture: Texture
+
 onready var sprite = $Sprite
+
+
+func _ready():
+	add_to_group(\"human\")
+	base_texture = sprite.texture
 "
 
 [sub_resource type="CircleShape2D" id=1]
@@ -97,14 +104,17 @@ stretch_mode = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/walls"]
 position = Vector2( 41.5, 34.5 )
 shape = SubResource( 4 )
+disabled = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="map/walls"]
 position = Vector2( 58, 57 )
 shape = SubResource( 5 )
+disabled = true
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="map/walls"]
 position = Vector2( 25, 12 )
 shape = SubResource( 5 )
+disabled = true
 
 [node name="plan_points" type="Node2D" parent="."]
 script = ExtResource( 4 )
@@ -127,6 +137,12 @@ position = Vector2( 28, 60 )
 
 [node name="Node2D" type="Node2D" parent="YSort/base_human/reactionArea/targetPositionVisual" index="0"]
 position = Vector2( 0, -54 )
+
+[node name="Node2D2" parent="YSort/base_human/reactionArea/targetPositionVisual" index="1"]
+position = Vector2( 4, 27 )
+
+[node name="Node2D3" type="Node2D" parent="YSort/base_human/reactionArea/targetPositionVisual" index="2"]
+position = Vector2( 26, 0 )
 
 [node name="testBody" type="KinematicBody2D" parent="YSort"]
 position = Vector2( -31, 0 )
@@ -161,6 +177,7 @@ position = Vector2( -49, -8 )
 script = ExtResource( 5 )
 
 [node name="shadow" type="TextureRect" parent="CanvasLayer"]
+visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -168,6 +185,7 @@ texture = SubResource( 7 )
 stretch_mode = 1
 
 [node name="shader" type="ColorRect" parent="CanvasLayer"]
+visible = false
 material = SubResource( 9 )
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -184,7 +202,7 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_left = 4.0
-margin_top = -28.0
+margin_top = -52.0
 margin_right = -4.0
 margin_bottom = -4.0
 mouse_filter = 2
@@ -195,12 +213,13 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 margin_left = -64.0
-margin_top = -12.0
-margin_bottom = 12.0
-rect_min_size = Vector2( 64, 24 )
+margin_top = -24.0
+margin_bottom = 24.0
+rect_min_size = Vector2( 64, 48 )
 text = "START"
 
 [node name="remZoomButton" type="Button" parent="CanvasLayer/all/bottom"]
+visible = false
 anchor_top = 0.5
 anchor_bottom = 0.5
 margin_top = -10.0
@@ -210,6 +229,7 @@ rect_min_size = Vector2( 20, 20 )
 text = "-"
 
 [node name="addZoomButton" type="Button" parent="CanvasLayer/all/bottom"]
+visible = false
 anchor_top = 0.5
 anchor_bottom = 0.5
 margin_left = 24.0

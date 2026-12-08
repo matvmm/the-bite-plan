@@ -74,4 +74,4 @@ func _process(delta):
 	neededZoom.x = clamp(neededZoom.x, minZoom.x, maxZoom.x)
 	neededZoom.y = clamp(neededZoom.y, minZoom.y, maxZoom.y)
 	
-	zoom = lerp(zoom, neededZoom, 8*delta)
+	zoom = lerp(zoom, neededZoom, 12*delta)
