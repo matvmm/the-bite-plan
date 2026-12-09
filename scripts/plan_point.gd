@@ -12,6 +12,7 @@ func _ready():
 
 func create_point(pos: Vector2, zombie_id: int, icount: int):
 	set_meta("zombie_id", zombie_id)
+	Global.emit_signal("updateQuotaStats")
 	global_position = pos
 	count = icount
 	label.text = str(count)
@@ -22,6 +23,7 @@ func create_point(pos: Vector2, zombie_id: int, icount: int):
 
 func remove_point():
 	remove_from_group("plan point")
+	Global.emit_signal("updateQuotaStats")
 	tween.interpolate_property(self, "scale", Vector2.ONE, Vector2.ONE*1.5, 0.1, Tween.TRANS_CIRC, Tween.EASE_OUT)
 	tween.interpolate_property(self, "modulate:a", 1.0, 0.0, 0.1, Tween.TRANS_CIRC, Tween.EASE_OUT)
 	tween.start()

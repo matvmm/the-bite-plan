@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=2]
+[gd_scene load_steps=21 format=2]
 
 [ext_resource path="res://scenes/zombies/base_zombie.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/humans/base_human.tscn" type="PackedScene" id=2]
@@ -8,6 +8,8 @@
 [ext_resource path="res://sprites/tiles/floor/test1.png" type="Texture" id=6]
 [ext_resource path="res://scenes/modules/movementModule.tscn" type="PackedScene" id=7]
 [ext_resource path="res://scripts/Camera2D.gd" type="Script" id=8]
+[ext_resource path="res://scripts/main.gd" type="Script" id=9]
+[ext_resource path="res://themefiles/fonts/PixelOperator8.ttf" type="DynamicFontData" id=10]
 
 [sub_resource type="RectangleShape2D" id=4]
 extents = Vector2( 22.5, 5.5 )
@@ -45,7 +47,7 @@ fill = 1
 fill_from = Vector2( 0.5, 0.5 )
 fill_to = Vector2( 0.5, -1 )
 
-[sub_resource type="Shader" id=8]
+[sub_resource type="Shader" id=11]
 code = "shader_type canvas_item;
 
 uniform float scan_strength = 0.12;
@@ -67,14 +69,20 @@ void fragment() {
 	COLOR = vec4(c.rgb, 1.0);
 }"
 
-[sub_resource type="ShaderMaterial" id=9]
-shader = SubResource( 8 )
-shader_param/scan_strength = 0.3
-shader_param/scan_count = 300.0
+[sub_resource type="ShaderMaterial" id=12]
+shader = SubResource( 11 )
+shader_param/scan_strength = 0.24
+shader_param/scan_count = 250.0
 shader_param/vignette = 0.0
 shader_param/grain = 0.06
 
+[sub_resource type="DynamicFont" id=10]
+outline_size = 1
+outline_color = Color( 0, 0, 0, 0.5 )
+font_data = ExtResource( 10 )
+
 [node name="main" type="Node2D"]
+script = ExtResource( 9 )
 
 [node name="Camera2D" type="Camera2D" parent="."]
 current = true
@@ -138,10 +146,7 @@ position = Vector2( 28, 60 )
 [node name="Node2D" type="Node2D" parent="YSort/base_human/reactionArea/targetPositionVisual" index="0"]
 position = Vector2( 0, -54 )
 
-[node name="Node2D2" parent="YSort/base_human/reactionArea/targetPositionVisual" index="1"]
-position = Vector2( 4, 27 )
-
-[node name="Node2D3" type="Node2D" parent="YSort/base_human/reactionArea/targetPositionVisual" index="2"]
+[node name="Node2D2" type="Node2D" parent="YSort/base_human/reactionArea/targetPositionVisual" index="1"]
 position = Vector2( 26, 0 )
 
 [node name="testBody" type="KinematicBody2D" parent="YSort"]
@@ -177,7 +182,6 @@ position = Vector2( -49, -8 )
 script = ExtResource( 5 )
 
 [node name="shadow" type="TextureRect" parent="CanvasLayer"]
-visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -185,8 +189,7 @@ texture = SubResource( 7 )
 stretch_mode = 1
 
 [node name="shader" type="ColorRect" parent="CanvasLayer"]
-visible = false
-material = SubResource( 9 )
+material = SubResource( 12 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -196,6 +199,45 @@ color = Color( 0, 0, 0, 1 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+
+[node name="top" type="Control" parent="CanvasLayer/all"]
+anchor_right = 1.0
+margin_bottom = 64.0
+rect_min_size = Vector2( 0, 64 )
+mouse_filter = 2
+
+[node name="quotaLabel" type="RichTextLabel" parent="CanvasLayer/all/top"]
+anchor_bottom = 1.0
+margin_left = 4.0
+margin_top = 4.0
+margin_right = 132.0
+margin_bottom = 4.0
+rect_min_size = Vector2( 128, 0 )
+mouse_filter = 2
+bbcode_enabled = true
+bbcode_text = "quotaLabel"
+text = "quotaLabel"
+fit_content_height = true
+scroll_active = false
+
+[node name="quotaCompletedLabel" type="RichTextLabel" parent="CanvasLayer/all/top"]
+modulate = Color( 1, 1, 1, 0 )
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -96.0
+margin_top = -32.0
+margin_right = 96.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 192, 64 )
+mouse_filter = 2
+custom_fonts/normal_font = SubResource( 10 )
+bbcode_enabled = true
+bbcode_text = "
+[color=yellow][center][wave]COMPLETED!"
+text = "
+COMPLETED!"
 
 [node name="bottom" type="Control" parent="CanvasLayer/all"]
 anchor_top = 1.0
@@ -212,8 +254,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-margin_left = -64.0
+margin_left = -63.0
 margin_top = -24.0
+margin_right = 1.0
 margin_bottom = 24.0
 rect_min_size = Vector2( 64, 48 )
 text = "START"

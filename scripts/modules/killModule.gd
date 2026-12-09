@@ -27,3 +27,6 @@ func _on_body_entered(body: Node2D):
 			body.get_node("movementModule").start_movement()
 		if body.has_node("reactionArea"):
 			body.get_node("reactionArea").reacting = false
+		
+		Global.infected += 1
+		Global.emit_signal("updateQuotaStats")

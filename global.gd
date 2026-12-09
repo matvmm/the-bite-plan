@@ -1,10 +1,52 @@
+# -- global.gd --
 extends Node
+
+var quotaList: Array = [
+	{   # index: 0
+		"infected": 1,
+		"plan points": 2,
+	},
+]
+var quotaTR: Dictionary = {
+	"infected": "Infected: %d / %d",
+	"plan points": "Plan points: %d / %d",
+}
 
 var simulating: bool = false
 
+# quota stats
+var infected: int = 0
+
 signal startSimulate
 signal stopSimulate
+signal updateQuotaStats
 
+
+func reset_quota_stats():
+	infected = 0
+	
+	emit_signal("updateQuotaStats")
+
+func get_current_quota_states():
+	var current = {
+		"infected": infected,
+		"plan points": get_tree().get_nodes_in_group("plan point").size(),
+	}
+	return current
+
+func check_quota_done(index: int):
+	var current = get_current_quota_states()
+	var completed: int = 0
+	for i in current.keys():
+		match i:
+			"infected":
+				if current["infected"] >= quotaList[index]["infected"]:
+					completed += 1
+			"plan points":
+				if current["plan points"] <= quotaList[index]["plan points"]:
+					completed += 1
+	
+	return true if completed >= current.size() else false
 
 func get_os():
 	if OS.has_touchscreen_ui_hint():
@@ -13,5 +55,6 @@ func get_os():
 		return "pc"
 
 func _ready():
+	connect("stopSimulate", self, "reset_quota_stats")
 	if get_os() == "mobile":
 		get_tree().set_screen_stretch(SceneTree.STRETCH_MODE_2D, SceneTree.STRETCH_ASPECT_EXPAND, Vector2(320, 240), 1.5)
