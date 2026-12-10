@@ -51,7 +51,7 @@ func check_quota_done(index: int):
 				if current["infected"] >= quotaList[index]["infected"]:
 					completed += 1
 			"plan points":
-				if current["plan points"] <= quotaList[index]["plan points"]:
+				if current["plan points"] <= quotaList[index]["plan points"] && current["plan points"] > 0:
 					completed += 1
 	
 	return true if completed >= current.size() else false
@@ -66,7 +66,7 @@ func check_quota_option_done(index: int, option: String):
 		"infected":
 			return current["infected"] >= target["infected"]
 		"plan points":
-			return current["plan points"] <= target["plan points"]
+			return current["plan points"] <= target["plan points"] && current["plan points"] > 0
 
 func get_os():
 	if OS.has_touchscreen_ui_hint():

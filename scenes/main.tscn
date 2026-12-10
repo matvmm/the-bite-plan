@@ -124,6 +124,8 @@ position = Vector2( 25, 12 )
 shape = SubResource( 5 )
 disabled = true
 
+[node name="StaticBody2D" type="StaticBody2D" parent="map"]
+
 [node name="plan_points" type="Node2D" parent="."]
 script = ExtResource( 4 )
 
@@ -182,6 +184,7 @@ position = Vector2( -49, -8 )
 script = ExtResource( 5 )
 
 [node name="shadow" type="TextureRect" parent="CanvasLayer"]
+visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -189,6 +192,7 @@ texture = SubResource( 7 )
 stretch_mode = 1
 
 [node name="shader" type="ColorRect" parent="CanvasLayer"]
+visible = false
 material = SubResource( 12 )
 anchor_right = 1.0
 anchor_bottom = 1.0
