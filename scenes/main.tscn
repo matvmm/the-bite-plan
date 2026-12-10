@@ -202,17 +202,16 @@ mouse_filter = 2
 
 [node name="top" type="Control" parent="CanvasLayer/all"]
 anchor_right = 1.0
-margin_bottom = 64.0
+margin_left = 4.0
+margin_top = 4.0
+margin_right = -4.0
+margin_bottom = 68.0
 rect_min_size = Vector2( 0, 64 )
 mouse_filter = 2
 
 [node name="quotaLabel" type="RichTextLabel" parent="CanvasLayer/all/top"]
 anchor_bottom = 1.0
-margin_left = 4.0
-margin_top = 4.0
-margin_right = 132.0
-margin_bottom = 4.0
-rect_min_size = Vector2( 128, 0 )
+rect_min_size = Vector2( 160, 0 )
 mouse_filter = 2
 bbcode_enabled = true
 bbcode_text = "quotaLabel"
@@ -238,6 +237,15 @@ bbcode_text = "
 [color=yellow][center][wave]COMPLETED!"
 text = "
 COMPLETED!"
+
+[node name="nextDay" type="Button" parent="CanvasLayer/all/top"]
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -64.0
+margin_bottom = 48.0
+rect_min_size = Vector2( 64, 48 )
+text = "NEXT
+DAY"
 
 [node name="bottom" type="Control" parent="CanvasLayer/all"]
 anchor_top = 1.0

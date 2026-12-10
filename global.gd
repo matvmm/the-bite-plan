@@ -13,6 +13,7 @@ var quotaTR: Dictionary = {
 }
 
 var simulating: bool = false
+var day: int = 1
 
 # quota stats
 var infected: int = 0
@@ -21,6 +22,13 @@ signal startSimulate
 signal stopSimulate
 signal updateQuotaStats
 
+
+func next_day():
+	simulating = false
+	day += 1
+	reset_quota_stats()
+	
+	get_tree().change_scene("res://scenes/betweenDays.tscn")
 
 func reset_quota_stats():
 	infected = 0
@@ -47,6 +55,18 @@ func check_quota_done(index: int):
 					completed += 1
 	
 	return true if completed >= current.size() else false
+
+func check_quota_option_done(index: int, option: String):
+	var current = get_current_quota_states()
+	var target = quotaList[index]
+	
+	if !current.has(option) || !target.has(option): return false
+	
+	match option:
+		"infected":
+			return current["infected"] >= target["infected"]
+		"plan points":
+			return current["plan points"] <= target["plan points"]
 
 func get_os():
 	if OS.has_touchscreen_ui_hint():
