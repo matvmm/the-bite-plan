@@ -12,6 +12,7 @@ export(Array) var reactTargetQueue = []
 export(NodePath) var targetPositionVisualPath
 
 var reacting: bool = true
+var currentStep: int = 1
 
 onready var area = $Area2D
 onready var collision_shape = $Area2D/CollisionShape2D
@@ -23,17 +24,20 @@ onready var timer = $Timer
 
 
 func _ready():
+	reactTargetQueue.clear()
 	reactTargetQueue.append(host.global_position)
 	if targetPositionVisual:
 		for i in targetPositionVisual.get_children():
 			reactTargetQueue.append(i.global_position)
 			i.queue_free()
 	
+	print(reactTargetQueue)
+	
 	timer.connect("timeout", self, "_on_timer_timeout")
-	movementModule.target_queue = reactTargetQueue.duplicate()
-	Global.connect("stopSimulate", self, "_host_end_turn")
+	Global.connect("stopSimulate", self, "_stop_simulate")
 	Global.connect("startSimulate", self, "_on_start_simulate")
-	if movementModule.has_signal("endTurn"): movementModule.connect("endTurn", self, "_host_end_turn")
+	movementModule.connect("endTurn", self, "_host_end_turn")
+	movementModule.connect("wasInfected", self, "give_movement_module_full_queue")
 	area.connect("body_entered", self, "_on_body_entered")
 
 func _on_timer_timeout():
@@ -51,7 +55,7 @@ func _on_body_entered(body: Node2D):
 		
 		if movementModule.has_method("start_movement"):
 			if movementModule:
-				movementModule.start_movement()
+				if !movementModule.infected: next_target_step()
 			reacting = false
 
 func check_visibility(body: Node2D):
@@ -62,10 +66,27 @@ func check_visibility(body: Node2D):
 	
 	return false
 
+func next_target_step():
+	if !movementModule || currentStep >= reactTargetQueue.size(): return
+	
+	movementModule.target_queue = [reactTargetQueue[currentStep]]
+	movementModule.start_movement()
+	
+	currentStep += 1
+
 func _on_start_simulate():
 	timer.start()
 	reacting = true
 
 func _host_end_turn():
+	reacting = true
+
+func _stop_simulate():
 	timer.stop()
+	currentStep = 1
 	reacting = false
+
+func give_movement_module_full_queue():
+	if movementModule:
+		movementModule.target_queue = reactTargetQueue.duplicate()
+		movementModule.start_movement()

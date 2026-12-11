@@ -4,7 +4,7 @@ extends Node
 var quotaList: Array = [
 	{   # index: 0
 		"infected": 1,
-		"plan points": 2,
+		"plan points": 3,
 	},
 ]
 var quotaTR: Dictionary = {

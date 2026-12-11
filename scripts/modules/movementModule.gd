@@ -14,6 +14,7 @@ var start_position: Vector2 = Vector2.ZERO
 var target_queue: Array = []
 var has_target: bool = false
 var step_dir: int = 1
+var endTurn_emited: bool = false
 
 var base_speed: float
 var base_acceleration: float
@@ -22,6 +23,7 @@ var start_infected: bool
 onready var host: Node2D = get_parent()
 
 signal endTurn
+signal wasInfected
 
 
 func _ready():
@@ -42,8 +44,13 @@ func _physics_process(delta):
 			step_dir = -1
 			current_queue_num = target_queue.size() - 1
 		else:
-			emit_signal("endTurn")
-		return
+			if !endTurn_emited:
+				emit_signal("endTurn")
+				endTurn_emited = true
+				print("endTurn emited")
+#		return
+	
+	if current_queue_num < 0 || current_queue_num >= target_queue.size(): return
 	
 	var dir: Vector2 = (target_position - global_position).normalized()
 	vel = vel.linear_interpolate(dir * speed, acceleration * delta)
@@ -92,3 +99,9 @@ func start_movement():
 	if !target_queue.size() > 0 || !Global.simulating: return
 	if host.has_method("unselect"): host.unselect()
 	has_target = true
+	current_queue_num = 0
+	endTurn_emited = false
+
+func infect():
+	infected = true
+	emit_signal("wasInfected")

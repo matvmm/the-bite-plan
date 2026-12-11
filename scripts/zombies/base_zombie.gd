@@ -113,7 +113,7 @@ func select():
 	if plan_points: plan_points.enable_select_mode(get_instance_id())
 	sprite.modulate.b = 0.5
 	for i in get_tree().get_nodes_in_group("zombie"):
-		if i != self: i.unselect()
+		if i != self && i.has_method("unselect"): i.unselect()
 
 func unselect():
 	selected = false

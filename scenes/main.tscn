@@ -1,40 +1,13 @@
-[gd_scene load_steps=21 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://scenes/zombies/base_zombie.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/humans/base_human.tscn" type="PackedScene" id=2]
-[ext_resource path="res://scenes/modules/reactionArea.tscn" type="PackedScene" id=3]
 [ext_resource path="res://scripts/plan_points.gd" type="Script" id=4]
 [ext_resource path="res://scripts/interface.gd" type="Script" id=5]
 [ext_resource path="res://sprites/tiles/floor/test1.png" type="Texture" id=6]
-[ext_resource path="res://scenes/modules/movementModule.tscn" type="PackedScene" id=7]
 [ext_resource path="res://scripts/Camera2D.gd" type="Script" id=8]
 [ext_resource path="res://scripts/main.gd" type="Script" id=9]
 [ext_resource path="res://themefiles/fonts/PixelOperator8.ttf" type="DynamicFontData" id=10]
-
-[sub_resource type="RectangleShape2D" id=4]
-extents = Vector2( 22.5, 5.5 )
-
-[sub_resource type="RectangleShape2D" id=5]
-extents = Vector2( 5.5, 17 )
-
-[sub_resource type="GDScript" id=2]
-script/source = "extends KinematicBody2D
-
-var base_texture: Texture
-
-onready var sprite = $Sprite
-
-
-func _ready():
-	add_to_group(\"human\")
-	base_texture = sprite.texture
-"
-
-[sub_resource type="CircleShape2D" id=1]
-radius = 4.0
-
-[sub_resource type="CircleShape2D" id=3]
-radius = 32.0
 
 [sub_resource type="Gradient" id=6]
 colors = PoolColorArray( 0, 0, 0, 0, 0, 0, 0, 1 )
@@ -107,78 +80,24 @@ mouse_filter = 2
 texture = ExtResource( 6 )
 stretch_mode = 2
 
-[node name="walls" type="StaticBody2D" parent="map"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/walls"]
-position = Vector2( 41.5, 34.5 )
-shape = SubResource( 4 )
-disabled = true
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="map/walls"]
-position = Vector2( 58, 57 )
-shape = SubResource( 5 )
-disabled = true
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="map/walls"]
-position = Vector2( 25, 12 )
-shape = SubResource( 5 )
-disabled = true
-
-[node name="StaticBody2D" type="StaticBody2D" parent="map"]
-
 [node name="plan_points" type="Node2D" parent="."]
 script = ExtResource( 4 )
 
 [node name="YSort" type="YSort" parent="."]
 
 [node name="base_zombie" parent="YSort" instance=ExtResource( 1 )]
-position = Vector2( -62, -52 )
+position = Vector2( -52, 0 )
 
 [node name="base_zombie2" parent="YSort" instance=ExtResource( 1 )]
-position = Vector2( -62, 64 )
-
-[node name="base_zombie3" parent="YSort" instance=ExtResource( 1 )]
-position = Vector2( 58, 0 )
+position = Vector2( -27, 0 )
 
 [node name="base_human" parent="YSort" instance=ExtResource( 2 )]
-position = Vector2( 28, 60 )
-
-[node name="reactionArea" parent="YSort/base_human" instance=ExtResource( 3 )]
 
 [node name="Node2D" type="Node2D" parent="YSort/base_human/reactionArea/targetPositionVisual" index="0"]
-position = Vector2( 0, -54 )
+position = Vector2( 0, -40 )
 
 [node name="Node2D2" type="Node2D" parent="YSort/base_human/reactionArea/targetPositionVisual" index="1"]
-position = Vector2( 26, 0 )
-
-[node name="testBody" type="KinematicBody2D" parent="YSort"]
-position = Vector2( -31, 0 )
-script = SubResource( 2 )
-
-[node name="Sprite" type="Sprite" parent="YSort/testBody"]
-texture = ExtResource( 6 )
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/testBody"]
-shape = SubResource( 1 )
-
-[node name="movementModule" parent="YSort/testBody" instance=ExtResource( 7 )]
-speed = 25.0
-acceleration = 4.0
-
-[node name="reactionArea" parent="YSort/testBody" instance=ExtResource( 3 )]
-reactTo = "human"
-
-[node name="Area2D" parent="YSort/testBody/reactionArea" index="0"]
-collision_mask = 12
-
-[node name="CollisionShape2D" parent="YSort/testBody/reactionArea/Area2D" index="0"]
-shape = SubResource( 3 )
-
-[node name="Node2D" type="Node2D" parent="YSort/testBody/reactionArea/targetPositionVisual" index="0"]
-position = Vector2( -49, 0 )
-
-[node name="Node2D2" type="Node2D" parent="YSort/testBody/reactionArea/targetPositionVisual" index="1"]
-position = Vector2( -49, -8 )
+position = Vector2( 36, -40 )
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 script = ExtResource( 5 )
@@ -296,5 +215,5 @@ text = "+"
 
 [node name="Tween" type="Tween" parent="CanvasLayer"]
 
+[editable path="YSort/base_human"]
 [editable path="YSort/base_human/reactionArea"]
-[editable path="YSort/testBody/reactionArea"]
