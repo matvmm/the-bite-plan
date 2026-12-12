@@ -26,6 +26,7 @@ texture = ExtResource( 1 )
 shape = SubResource( 1 )
 
 [node name="movementModule" parent="." instance=ExtResource( 3 )]
+acceleration = 10.0
 startTargetMovementOnStartSimulating = true
 
 [node name="killModule" parent="." instance=ExtResource( 4 )]

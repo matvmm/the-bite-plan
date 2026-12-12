@@ -2,6 +2,9 @@ extends Node2D
 
 export(String) var killTo = "human"
 export(PackedScene) var killModuleScene = load("res://scenes/modules/killModule.tscn")
+export(PackedScene) var bloodVisualScene = load("res://scenes/bloodVisual.tscn")
+
+var exceptions: Array = []
 
 onready var area = $Area2D
 onready var collision_shape = $Area2D/CollisionShape2D
@@ -13,14 +16,14 @@ func _ready():
 func _on_body_entered(body: Node2D):
 	if !Global.simulating: return
 	
+	for i in exceptions: if body.get_instance_id() == i: return
 	if body.is_in_group(killTo) && body != host:
-		if body.has_node("movementModule"): 
-			if body.get_node("movementModule").infected: return
+		if body.has_node("movementModule"): if body.get_node("movementModule").infected: return
 		
 		if body.has_node("Sprite"): 
 			body.get_node("Sprite").texture = preload("res://sprites/zombies/zombie_1.png")
 		if body.has_node("reactionArea"):
-			body.get_node("reactionArea").reacting = false
+			body.get_node("reactionArea")._stop_simulate()
 		if body.has_node("movementModule"):
 			body.get_node("movementModule").speed *= 0.5
 			body.get_node("movementModule").acceleration *= 0.75
@@ -29,9 +32,14 @@ func _on_body_entered(body: Node2D):
 		if !body.has_node("killModule"):
 			var killModule: Node2D = killModuleScene.instance()
 			body.add_child(killModule)
+			killModule.exceptions.append(host.get_instance_id())
 		
-		body.collision_layer = 4
-		body.remove_from_group("human")
+		var bloodVisual: Node2D = bloodVisualScene.instance()
+		get_tree().current_scene.add_child(bloodVisual)
+		bloodVisual.global_position = body.global_position
+		
+		body.collision_layer = 4   # = 3 layer
+		if body.is_in_group("human"): body.remove_from_group("human")
 		body.add_to_group("zombie")
 		
 		Global.infected += 1

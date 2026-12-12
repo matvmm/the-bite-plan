@@ -15,6 +15,7 @@ var target_queue: Array = []
 var has_target: bool = false
 var step_dir: int = 1
 var endTurn_emited: bool = false
+var isZombie: bool = false
 
 var base_speed: float
 var base_acceleration: float
@@ -31,6 +32,7 @@ func _ready():
 	base_acceleration = acceleration
 	start_infected = infected
 	start_position = host.global_position
+	isZombie = true if host.is_in_group("zombie") else false
 	if startTargetMovementOnStartSimulating: Global.connect("startSimulate", self, "start_movement")
 	Global.connect("stopSimulate", self, "reset_movement")
 
@@ -78,9 +80,7 @@ func reset_movement():
 	step_dir = 1
 	vel = Vector2.ZERO
 	host.global_position = start_position
-	speed = base_speed
-	acceleration = base_acceleration
-	infected = start_infected
+	uninfect()
 	if "base_texture" in host: host.sprite.texture = host.base_texture
 	if host.get_node_or_null("reactionArea"): host.get_node_or_null("reactionArea").reacting = true
 
@@ -108,5 +108,17 @@ func stop_movement():
 	vel = Vector2.ZERO
 
 func infect():
+	if isZombie: return
+	
 	infected = true
 	emit_signal("wasInfected")
+
+func uninfect():
+	if isZombie: return
+	
+	speed = base_speed
+	acceleration = base_acceleration
+	infected = start_infected
+	if host.is_in_group("zombie"): host.remove_from_group("zombie")
+	host.add_to_group("human")
+	host.collision_layer = 8   # = 4 layer

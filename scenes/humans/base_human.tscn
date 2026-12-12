@@ -25,4 +25,4 @@ shape = SubResource( 1 )
 
 [node name="movementModule" parent="." instance=ExtResource( 3 )]
 speed = 125.0
-acceleration = 7.0
+acceleration = 8.0

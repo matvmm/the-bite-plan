@@ -55,8 +55,10 @@ func _on_timer_timeout():
 
 func _on_body_entered(body: Node2D):
 	if !reacting || !Global.simulating: return
+	print("------- body: ", body.name, " groups: ", body.get_groups())
 	
 	if body.is_in_group(reactTo) && host != body:
+		print("()()()()()()()())()------- ")
 		if !check_visibility(body): return
 		
 		if movementModule.has_method("start_movement"):
@@ -81,14 +83,16 @@ func next_target_step():
 	
 	currentStep += 1
 
-func _on_start_simulate():
-	timer.start()
-	reacting = true
-
 func _host_end_turn():
 	reacting = true
 
+func _on_start_simulate():
+	print(host.name, " _on_start_simulate called")
+	timer.start()
+	reacting = true
+
 func _stop_simulate():
+	print(host.name, " _stop_simulate called")
 	timer.stop()
 	currentStep = 1
 	reacting = false

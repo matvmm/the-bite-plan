@@ -17,8 +17,10 @@ onready var plan_points: Node2D = get_tree().current_scene.get_node_or_null("pla
 onready var movementModule: Node2D = get_node_or_null("movementModule")
 
 
-func _ready():
+func _init():
 	add_to_group("zombie")
+
+func _ready():
 	base_texture = sprite.texture
 
 func _unhandled_input(event):

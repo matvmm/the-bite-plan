@@ -14,6 +14,7 @@ func _ready():
 	
 #	quota_label.bbcode_text = Global.quotaTR["human"] % Global.quota["human"]
 	
+	show()
 	shadow_texturerect.show()
 	shader_colorrect.show()
 
@@ -22,13 +23,15 @@ func _on_start_button_pressed():
 	if Global.simulating:
 		Global.emit_signal("startSimulate")
 		Global.simulating = true
-		startButton.text = "STOP"
+#		startButton.text = "STOP"
+		startButton.icon = load("res://sprites/buttons/stop_button1.png")
 		tween.interpolate_property(all_control, "modulate:a", all_control.modulate.a, 0.4, 0.2)
 		tween.start()
 	else:
 		Global.emit_signal("stopSimulate")
 		Global.simulating = false
-		startButton.text = "START"
+#		startButton.text = "START"
+		startButton.icon = load("res://sprites/buttons/start_button1.png")
 		tween.interpolate_property(all_control, "modulate:a", all_control.modulate.a, 1.0, 0.2)
 		tween.start()
 
