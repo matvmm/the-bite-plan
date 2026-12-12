@@ -13,7 +13,18 @@ var is_dragging: bool = false
 var neededZoom: Vector2 = defaultZoom
 var active_touches = {}
 var prev_pinch_dist = 0.0
+var shake_intensity: float = 0.0
+var shake_duration: float = 0.0
+var shake_timer: float = 0.0
 
+
+func _init():
+	add_to_group("camera")
+
+func shake(intensity: float = 2.0, duration: float = 0.3):
+	shake_intensity = intensity
+	shake_duration = duration
+	shake_timer = duration
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -75,3 +86,13 @@ func _process(delta):
 	neededZoom.y = clamp(neededZoom.y, minZoom.y, maxZoom.y)
 	
 	zoom = lerp(zoom, neededZoom, 12*delta)
+	
+	if shake_timer > 0.0:
+		shake_timer -= delta
+		var current_intensity = shake_intensity * (shake_timer / shake_duration)
+		offset = Vector2(
+			rand_range(-current_intensity, current_intensity),
+			rand_range(-current_intensity, current_intensity)
+		)
+	else:
+		offset = lerp(offset, Vector2.ZERO, 0.2 * delta)

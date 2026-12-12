@@ -38,6 +38,8 @@ func _on_body_entered(body: Node2D):
 		get_tree().current_scene.add_child(bloodVisual)
 		bloodVisual.global_position = body.global_position
 		
+		get_tree().get_first_node_in_group("camera").shake()
+		
 		body.collision_layer = 4   # = 3 layer
 		if body.is_in_group("human"): body.remove_from_group("human")
 		body.add_to_group("zombie")

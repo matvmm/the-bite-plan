@@ -19,7 +19,9 @@ func _on_body_entered(body: Node2D):
 	if !Global.simulating || !doorSprite: return
 	
 	if body.is_in_group("human") || body.is_in_group("zombie"):
-		if doorSprite.texture == closeDoorTexture: doorSprite.texture = openDoorTexture
+		if doorSprite.texture == closeDoorTexture:
+			doorSprite.texture = openDoorTexture
+			get_tree().get_first_node_in_group("camera").shake(1.0, 0.1)
 
 func _on_stop_simulate():
 	if !doorSprite: return
