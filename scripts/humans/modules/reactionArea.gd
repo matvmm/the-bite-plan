@@ -1,7 +1,7 @@
 # -- reactionArea.gd -- #
 # |- Area2D
 # |- |- CollisionShape2D
-# |- Node2D (visual target position) (optional)
+# |- Node2D (name: targetPositionVisual) (visual target position) (optional)
 # |- |- Node2D (1 target)
 # |- |- Node2D (2 target)
 # |- |- ... (3-99 target)
@@ -24,14 +24,20 @@ onready var timer = $Timer
 
 
 func _ready():
+	reactTargetQueue = reactTargetQueue.duplicate()
 	reactTargetQueue.clear()
 	reactTargetQueue.append(host.global_position)
+	
+	print("Host: ", host.name, " targetPositionVisual: ", targetPositionVisual)
+	
+	if targetPositionVisual == null: targetPositionVisual = get_node_or_null("targetPositionVisual")
 	if targetPositionVisual:
 		for i in targetPositionVisual.get_children():
 			reactTargetQueue.append(i.global_position)
-			i.queue_free()
+#			i.queue_free()
 	
-	print(reactTargetQueue)
+	print("Host: ", host.name, " targetPositionVisual: ", targetPositionVisual)
+	print("Final queue for ", host.name, ": ", reactTargetQueue)
 	
 	timer.connect("timeout", self, "_on_timer_timeout")
 	Global.connect("stopSimulate", self, "_stop_simulate")
@@ -69,6 +75,7 @@ func check_visibility(body: Node2D):
 func next_target_step():
 	if !movementModule || currentStep >= reactTargetQueue.size(): return
 	
+	print(host.name, " moving to: ", reactTargetQueue[currentStep])
 	movementModule.target_queue = [reactTargetQueue[currentStep]]
 	movementModule.start_movement()
 	

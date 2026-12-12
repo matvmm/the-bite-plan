@@ -102,6 +102,11 @@ func start_movement():
 	current_queue_num = 0
 	endTurn_emited = false
 
+func stop_movement():
+	if !Global.simulating: return
+	has_target = false
+	vel = Vector2.ZERO
+
 func infect():
 	infected = true
 	emit_signal("wasInfected")

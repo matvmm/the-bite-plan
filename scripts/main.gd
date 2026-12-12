@@ -7,7 +7,7 @@ onready var canvas_layer = $CanvasLayer
 onready var quota_label = $CanvasLayer/all/top/quotaLabel
 onready var quota_completed_label = $CanvasLayer/all/top/quotaCompletedLabel
 onready var tween_canvas_layer = $CanvasLayer/Tween
-onready var next_day_button = $CanvasLayer/all/top/nextDay
+onready var next_day_button = $CanvasLayer/all/right/vbox/nextDay
 
 
 func _ready():

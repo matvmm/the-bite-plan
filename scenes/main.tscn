@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=2]
+[gd_scene load_steps=15 format=2]
 
 [ext_resource path="res://scenes/zombies/base_zombie.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/humans/base_human.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/modules/reactionArea.tscn" type="PackedScene" id=3]
 [ext_resource path="res://scripts/plan_points.gd" type="Script" id=4]
 [ext_resource path="res://scripts/interface.gd" type="Script" id=5]
 [ext_resource path="res://sprites/tiles/floor/test1.png" type="Texture" id=6]
@@ -57,6 +58,12 @@ font_data = ExtResource( 10 )
 [node name="main" type="Node2D"]
 script = ExtResource( 9 )
 
+[node name="YSort@base_human2@reactionArea@targetPositionVisual@Node2D" type="Node2D" parent="."]
+position = Vector2( 0, 48 )
+
+[node name="YSort@base_human@reactionArea@targetPositionVisual@Node2D" type="Node2D" parent="."]
+position = Vector2( 52, 0 )
+
 [node name="Camera2D" type="Camera2D" parent="."]
 current = true
 zoom = Vector2( 0.5, 0.5 )
@@ -89,15 +96,28 @@ script = ExtResource( 4 )
 position = Vector2( -52, 0 )
 
 [node name="base_zombie2" parent="YSort" instance=ExtResource( 1 )]
-position = Vector2( -27, 0 )
+position = Vector2( 48, -40 )
 
 [node name="base_human" parent="YSort" instance=ExtResource( 2 )]
 
+[node name="reactionArea" parent="YSort/base_human" instance=ExtResource( 3 )]
+
 [node name="Node2D" type="Node2D" parent="YSort/base_human/reactionArea/targetPositionVisual" index="0"]
-position = Vector2( 0, -40 )
+position = Vector2( 0, -43 )
 
 [node name="Node2D2" type="Node2D" parent="YSort/base_human/reactionArea/targetPositionVisual" index="1"]
-position = Vector2( 36, -40 )
+position = Vector2( -12, -56 )
+
+[node name="base_human2" parent="YSort" instance=ExtResource( 2 )]
+position = Vector2( 72, 64 )
+
+[node name="reactionArea" parent="YSort/base_human2" instance=ExtResource( 3 )]
+
+[node name="Node2D" type="Node2D" parent="YSort/base_human2/reactionArea/targetPositionVisual" index="0"]
+position = Vector2( 32, 0 )
+
+[node name="Node2D2" type="Node2D" parent="YSort/base_human2/reactionArea/targetPositionVisual" index="1"]
+position = Vector2( -24, 0 )
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 script = ExtResource( 5 )
@@ -122,6 +142,38 @@ color = Color( 0, 0, 0, 1 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+
+[node name="right" type="Control" parent="CanvasLayer/all"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -68.0
+margin_top = 4.0
+margin_right = -4.0
+margin_bottom = -4.0
+rect_min_size = Vector2( 64, 0 )
+mouse_filter = 2
+
+[node name="vbox" type="VBoxContainer" parent="CanvasLayer/all/right"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -100.0
+alignment = 2
+
+[node name="nextDay" type="Button" parent="CanvasLayer/all/right/vbox"]
+margin_right = 64.0
+margin_bottom = 48.0
+rect_min_size = Vector2( 64, 48 )
+text = "NEXT
+DAY"
+
+[node name="startButton" type="Button" parent="CanvasLayer/all/right/vbox"]
+margin_top = 52.0
+margin_right = 64.0
+margin_bottom = 100.0
+rect_min_size = Vector2( 64, 48 )
+text = "START"
 
 [node name="top" type="Control" parent="CanvasLayer/all"]
 anchor_right = 1.0
@@ -161,15 +213,6 @@ bbcode_text = "
 text = "
 COMPLETED!"
 
-[node name="nextDay" type="Button" parent="CanvasLayer/all/top"]
-anchor_left = 1.0
-anchor_right = 1.0
-margin_left = -64.0
-margin_bottom = 48.0
-rect_min_size = Vector2( 64, 48 )
-text = "NEXT
-DAY"
-
 [node name="bottom" type="Control" parent="CanvasLayer/all"]
 anchor_top = 1.0
 anchor_right = 1.0
@@ -179,18 +222,6 @@ margin_top = -52.0
 margin_right = -4.0
 margin_bottom = -4.0
 mouse_filter = 2
-
-[node name="startButton" type="Button" parent="CanvasLayer/all/bottom"]
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-margin_left = -63.0
-margin_top = -24.0
-margin_right = 1.0
-margin_bottom = 24.0
-rect_min_size = Vector2( 64, 48 )
-text = "START"
 
 [node name="remZoomButton" type="Button" parent="CanvasLayer/all/bottom"]
 visible = false
@@ -215,5 +246,5 @@ text = "+"
 
 [node name="Tween" type="Tween" parent="CanvasLayer"]
 
-[editable path="YSort/base_human"]
 [editable path="YSort/base_human/reactionArea"]
+[editable path="YSort/base_human2/reactionArea"]

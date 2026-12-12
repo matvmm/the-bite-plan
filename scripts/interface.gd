@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 onready var all_control = $all
-onready var startButton = $all/bottom/startButton
+onready var startButton = $all/right/vbox/startButton
 onready var shadow_texturerect = $shadow
 onready var shader_colorrect = $shader
 onready var quota_label = $all/top/quotaLabel

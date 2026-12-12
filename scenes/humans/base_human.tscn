@@ -1,10 +1,9 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://sprites/humans/human_1.png" type="Texture" id=1]
 [ext_resource path="res://scripts/humans/base_human.gd" type="Script" id=2]
 [ext_resource path="res://scenes/modules/movementModule.tscn" type="PackedScene" id=3]
 [ext_resource path="res://sprites/other/plan_point3.png" type="Texture" id=4]
-[ext_resource path="res://scenes/modules/reactionArea.tscn" type="PackedScene" id=5]
 
 [sub_resource type="CircleShape2D" id=1]
 radius = 3.0
@@ -27,5 +26,3 @@ shape = SubResource( 1 )
 [node name="movementModule" parent="." instance=ExtResource( 3 )]
 speed = 125.0
 acceleration = 7.0
-
-[node name="reactionArea" parent="." instance=ExtResource( 5 )]
