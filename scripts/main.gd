@@ -11,7 +11,7 @@ onready var next_day_button = $CanvasLayer/all/right/vbox/nextDay
 
 
 func _ready():
-	take_quota()
+	take_map()
 	update_quota_text()
 	
 	next_day_button.hide()
@@ -19,11 +19,13 @@ func _ready():
 	Global.connect("updateQuotaStats", self, "update_quota_text")
 	next_day_button.connect("pressed", self, "_on_next_day_button_pressed")
 
-func take_quota(index: int = -1):
-	if index == -1:
-		randomize()
-		index = randi() % Global.quotaList.size()
-	currentQuotaIndex = index
+func take_map():
+	var allmaps: Node2D = load("res://scenes/all maps.tscn").instance()
+	add_child(allmaps)
+	allmaps.take_random_map(true)
+	if get_node_or_null("map"):
+		if get_node("map").get_node_or_null("quota"):
+			currentQuotaIndex = get_node("map").get_node("quota").quotaIndex
 
 func update_quota_text():
 	var current = Global.get_current_quota_states()
@@ -43,6 +45,7 @@ func update_quota_text():
 		tween_canvas_layer.interpolate_property(next_day_button, "modulate:a", 0.0, 1.0, 0.3)
 		tween_canvas_layer.interpolate_property(quota_completed_label, "modulate:a", quota_completed_label.modulate.a, 1.0, 0.3)
 		tween_canvas_layer.start()
+		Global.emit_signal("completed")
 	else:
 		next_day_button.hide()
 		tween_canvas_layer.interpolate_property(quota_completed_label, "modulate:a", quota_completed_label.modulate.a, 0.0, 0.2)

@@ -13,6 +13,8 @@ onready var tween = $Tween
 
 func _ready():
 	show()
+	anotherSprites.modulate.a = 1.0
+	
 	area.connect("body_entered", self, "_on_body_entered")
 	area.connect("body_exited", self, "_on_body_exited")
 	Global.connect("startSimulate", self, "_on_start_simulate")

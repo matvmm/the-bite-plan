@@ -1,0 +1,621 @@
+[gd_scene load_steps=32 format=2]
+
+[ext_resource path="res://sprites/tiles/home elements/sofa1.png" type="Texture" id=1]
+[ext_resource path="res://sprites/tiles/home elements/wall_window1.png" type="Texture" id=2]
+[ext_resource path="res://sprites/tiles/home elements/wall1.png" type="Texture" id=3]
+[ext_resource path="res://sprites/tiles/floor/test1.png" type="Texture" id=4]
+[ext_resource path="res://sprites/tiles/home elements/wall2.png" type="Texture" id=5]
+[ext_resource path="res://sprites/tiles/home elements/wall_door1.png" type="Texture" id=6]
+[ext_resource path="res://sprites/tiles/home elements/tv1.png" type="Texture" id=7]
+[ext_resource path="res://scripts/tiles/doorAreaTile.gd" type="Script" id=8]
+[ext_resource path="res://sprites/tiles/home elements/table1.png" type="Texture" id=9]
+[ext_resource path="res://sprites/tiles/home elements/toilet1.png" type="Texture" id=10]
+[ext_resource path="res://sprites/tiles/home elements/fridge2.png" type="Texture" id=11]
+[ext_resource path="res://sprites/tiles/home elements/ceiling1.png" type="Texture" id=12]
+[ext_resource path="res://sprites/tiles/home elements/wall_window2.png" type="Texture" id=13]
+[ext_resource path="res://scripts/tiles/ceiling.gd" type="Script" id=14]
+[ext_resource path="res://scripts/all maps.gd" type="Script" id=15]
+[ext_resource path="res://scenes/modules/reactionArea.tscn" type="PackedScene" id=16]
+[ext_resource path="res://scenes/humans/base_human.tscn" type="PackedScene" id=17]
+[ext_resource path="res://scenes/zombies/base_zombie.tscn" type="PackedScene" id=18]
+[ext_resource path="res://scripts/quotaGen.gd" type="Script" id=19]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 76, 36 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 10.5, 2 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 80, 2 )
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 2, 34 )
+
+[sub_resource type="RectangleShape2D" id=5]
+extents = Vector2( 2, 20 )
+
+[sub_resource type="CapsuleShape2D" id=6]
+radius = 3.0
+height = 24.0
+
+[sub_resource type="RectangleShape2D" id=7]
+extents = Vector2( 62.5, 2 )
+
+[sub_resource type="RectangleShape2D" id=8]
+extents = Vector2( 7, 2 )
+
+[sub_resource type="CircleShape2D" id=9]
+radius = 4.12311
+
+[sub_resource type="RectangleShape2D" id=10]
+extents = Vector2( 13, 6.5 )
+
+[sub_resource type="CapsuleShape2D" id=11]
+radius = 4.0
+height = 8.0
+
+[sub_resource type="RectangleShape2D" id=12]
+extents = Vector2( 7, 10.5 )
+
+[node name="all maps" type="Node2D"]
+script = ExtResource( 15 )
+
+[node name="map 1 1" type="Node2D" parent="."]
+visible = false
+
+[node name="floor" type="Node2D" parent="map 1 1"]
+z_index = -3
+
+[node name="floor sprite" type="TextureRect" parent="map 1 1/floor"]
+modulate = Color( 0.1, 0.1, 0.1, 1 )
+margin_left = -60.0
+margin_top = -28.0
+margin_right = 92.0
+margin_bottom = 44.0
+rect_pivot_offset = Vector2( 240, 240 )
+mouse_filter = 2
+texture = ExtResource( 4 )
+stretch_mode = 2
+
+[node name="walls" type="Node2D" parent="map 1 1"]
+
+[node name="topside" type="Node2D" parent="map 1 1/walls"]
+modulate = Color( 1, 1, 1, 0.25 )
+z_index = 1
+
+[node name="v1" type="TextureRect" parent="map 1 1/walls/topside"]
+margin_left = -64.0
+margin_top = 24.0
+margin_right = -44.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+stretch_mode = 2
+
+[node name="vd2" type="TextureRect" parent="map 1 1/walls/topside"]
+margin_left = -44.0
+margin_top = 24.0
+margin_right = -28.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 6 )
+stretch_mode = 2
+
+[node name="v3" type="TextureRect" parent="map 1 1/walls/topside"]
+margin_left = -28.0
+margin_top = 24.0
+margin_right = 96.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+stretch_mode = 2
+
+[node name="h1" type="TextureRect" parent="map 1 1/walls/topside"]
+margin_left = 60.0
+margin_top = -8.0
+margin_right = 64.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 5 )
+stretch_mode = 2
+
+[node name="bottomside" type="Node2D" parent="map 1 1/walls"]
+z_index = -1
+
+[node name="v1" type="TextureRect" parent="map 1 1/walls/bottomside"]
+margin_left = -60.0
+margin_top = -48.0
+margin_right = -8.0
+margin_bottom = -28.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+stretch_mode = 2
+
+[node name="v2" type="TextureRect" parent="map 1 1/walls/bottomside"]
+margin_left = 10.0
+margin_top = -48.0
+margin_right = 76.0
+margin_bottom = -28.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+stretch_mode = 2
+
+[node name="vw3" type="TextureRect" parent="map 1 1/walls/bottomside"]
+margin_left = -8.0
+margin_top = -48.0
+margin_right = 10.0
+margin_bottom = -28.0
+mouse_filter = 2
+texture = ExtResource( 2 )
+stretch_mode = 2
+
+[node name="vw4" type="TextureRect" parent="map 1 1/walls/bottomside"]
+margin_left = 76.0
+margin_top = -48.0
+margin_right = 92.0
+margin_bottom = -28.0
+mouse_filter = 2
+texture = ExtResource( 13 )
+stretch_mode = 2
+
+[node name="h1" type="TextureRect" parent="map 1 1/walls/bottomside"]
+margin_left = -64.0
+margin_top = -48.0
+margin_right = -60.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 5 )
+stretch_mode = 2
+
+[node name="h2" type="TextureRect" parent="map 1 1/walls/bottomside"]
+margin_left = 92.0
+margin_top = -48.0
+margin_right = 96.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 5 )
+stretch_mode = 2
+
+[node name="h3" type="TextureRect" parent="map 1 1/walls/bottomside"]
+margin_left = 60.0
+margin_top = -48.0
+margin_right = 64.0
+margin_bottom = 12.0
+mouse_filter = 2
+texture = ExtResource( 5 )
+stretch_mode = 2
+
+[node name="wall" type="TextureRect" parent="map 1 1/walls/bottomside/h3"]
+margin_top = 40.0
+margin_right = 4.0
+margin_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+expand = true
+stretch_mode = 2
+
+[node name="objects" type="Node2D" parent="map 1 1"]
+
+[node name="sofa1" type="Sprite" parent="map 1 1/objects"]
+position = Vector2( 0, -10 )
+texture = ExtResource( 1 )
+
+[node name="toilet1" type="Sprite" parent="map 1 1/objects"]
+position = Vector2( 78, -22 )
+texture = ExtResource( 10 )
+
+[node name="table1" type="Sprite" parent="map 1 1/objects"]
+position = Vector2( 0, 11 )
+z_index = 1
+texture = ExtResource( 9 )
+
+[node name="tv1" type="Sprite" parent="map 1 1/objects"]
+position = Vector2( -101, -58 )
+z_index = 1
+texture = ExtResource( 7 )
+offset = Vector2( 101, 61 )
+
+[node name="fridge1" type="Sprite" parent="map 1 1/objects"]
+position = Vector2( -46, -29 )
+texture = ExtResource( 11 )
+
+[node name="ceiling" type="Node2D" parent="map 1 1"]
+visible = false
+z_index = 1
+script = ExtResource( 14 )
+anotherSpritesPath = NodePath("../walls/topside")
+
+[node name="Area2D" type="Area2D" parent="map 1 1/ceiling"]
+position = Vector2( 16, 0 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map 1 1/ceiling/Area2D"]
+visible = false
+position = Vector2( 0, 8 )
+shape = SubResource( 1 )
+
+[node name="TextureRect" type="TextureRect" parent="map 1 1/ceiling"]
+margin_left = -64.0
+margin_top = -48.0
+margin_right = 96.0
+margin_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource( 12 )
+stretch_mode = 2
+
+[node name="Tween" type="Tween" parent="map 1 1/ceiling"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="map 1 1"]
+
+[node name="t v1" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( -53.5, 42 )
+shape = SubResource( 2 )
+
+[node name="b v1" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( 16, -30 )
+shape = SubResource( 3 )
+
+[node name="b h1" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( -62, 6 )
+shape = SubResource( 4 )
+
+[node name="b h2" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( 94, 6 )
+shape = SubResource( 4 )
+
+[node name="b h3" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( 62, -8 )
+shape = SubResource( 5 )
+
+[node name="sofa1" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( 0, -8 )
+rotation = 1.5708
+shape = SubResource( 6 )
+
+[node name="t v2" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( 33.5, 42 )
+shape = SubResource( 7 )
+
+[node name="doorAreaTile" type="Area2D" parent="map 1 1/StaticBody2D"]
+script = ExtResource( 8 )
+doorSpritePath = NodePath("../../walls/topside/vd2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map 1 1/StaticBody2D/doorAreaTile"]
+position = Vector2( -36, 42 )
+shape = SubResource( 8 )
+
+[node name="toilet1" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( 78, -19 )
+rotation = 1.5708
+shape = SubResource( 9 )
+
+[node name="table1" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( 0, 13.5 )
+shape = SubResource( 10 )
+
+[node name="tv1" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( 0, 7 )
+rotation = 1.5708
+z_index = 1
+shape = SubResource( 11 )
+
+[node name="fridge1" type="CollisionShape2D" parent="map 1 1/StaticBody2D"]
+position = Vector2( -46, -27.5 )
+shape = SubResource( 12 )
+
+[node name="YSort" type="YSort" parent="map 1 1"]
+
+[node name="base_zombie" parent="map 1 1/YSort" instance=ExtResource( 18 )]
+position = Vector2( -36, 66 )
+
+[node name="base_human" parent="map 1 1/YSort" instance=ExtResource( 17 )]
+position = Vector2( 0, -1 )
+
+[node name="movementModule" parent="map 1 1/YSort/base_human" index="3"]
+speed = 95.0
+
+[node name="reactionArea" parent="map 1 1/YSort/base_human" instance=ExtResource( 16 )]
+
+[node name="1" type="Node2D" parent="map 1 1/YSort/base_human/reactionArea/targetPositionVisual" index="0"]
+position = Vector2( 40, 0 )
+
+[node name="2" type="Node2D" parent="map 1 1/YSort/base_human/reactionArea/targetPositionVisual" index="1"]
+position = Vector2( 40, -17 )
+
+[node name="3" type="Node2D" parent="map 1 1/YSort/base_human/reactionArea/targetPositionVisual" index="2"]
+position = Vector2( -26, -17 )
+
+[node name="4" type="Node2D" parent="map 1 1/YSort/base_human/reactionArea/targetPositionVisual" index="3"]
+position = Vector2( -36, 21 )
+
+[node name="base_human2" parent="map 1 1/YSort" instance=ExtResource( 17 )]
+position = Vector2( 78, -7 )
+
+[node name="movementModule" parent="map 1 1/YSort/base_human2" index="3"]
+speed = 95.0
+
+[node name="reactionArea" parent="map 1 1/YSort/base_human2" instance=ExtResource( 16 )]
+
+[node name="1" type="Node2D" parent="map 1 1/YSort/base_human2/reactionArea/targetPositionVisual" index="0"]
+position = Vector2( -10, 39 )
+
+[node name="2" type="Node2D" parent="map 1 1/YSort/base_human2/reactionArea/targetPositionVisual" index="1"]
+position = Vector2( -46, 11 )
+
+[node name="3" type="Node2D" parent="map 1 1/YSort/base_human2/reactionArea/targetPositionVisual" index="2"]
+position = Vector2( -10, 39 )
+
+[node name="4" type="Node2D" parent="map 1 1/YSort/base_human2/reactionArea/targetPositionVisual" index="3"]
+position = Vector2( 8, 11 )
+
+[node name="quota" type="Node" parent="map 1 1"]
+script = ExtResource( 19 )
+quotaIndex = 0
+
+[node name="map 1 2" type="Node2D" parent="."]
+
+[node name="floor" type="Node2D" parent="map 1 2"]
+z_index = -3
+
+[node name="floor sprite" type="TextureRect" parent="map 1 2/floor"]
+modulate = Color( 0.1, 0.1, 0.1, 1 )
+margin_left = -60.0
+margin_top = -28.0
+margin_right = 92.0
+margin_bottom = 44.0
+rect_pivot_offset = Vector2( 240, 240 )
+mouse_filter = 2
+texture = ExtResource( 4 )
+stretch_mode = 2
+
+[node name="walls" type="Node2D" parent="map 1 2"]
+
+[node name="topside" type="Node2D" parent="map 1 2/walls"]
+modulate = Color( 1, 1, 1, 0.25 )
+z_index = 1
+
+[node name="v1" type="TextureRect" parent="map 1 2/walls/topside"]
+margin_left = -64.0
+margin_top = 24.0
+margin_right = -44.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+stretch_mode = 2
+
+[node name="vd2" type="TextureRect" parent="map 1 2/walls/topside"]
+margin_left = -44.0
+margin_top = 24.0
+margin_right = -28.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 6 )
+stretch_mode = 2
+
+[node name="v3" type="TextureRect" parent="map 1 2/walls/topside"]
+margin_left = -28.0
+margin_top = 24.0
+margin_right = 96.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+stretch_mode = 2
+
+[node name="h1" type="TextureRect" parent="map 1 2/walls/topside"]
+margin_left = 60.0
+margin_top = -8.0
+margin_right = 64.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 5 )
+stretch_mode = 2
+
+[node name="bottomside" type="Node2D" parent="map 1 2/walls"]
+z_index = -1
+
+[node name="v1" type="TextureRect" parent="map 1 2/walls/bottomside"]
+margin_left = -60.0
+margin_top = -48.0
+margin_right = -8.0
+margin_bottom = -28.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+stretch_mode = 2
+
+[node name="v2" type="TextureRect" parent="map 1 2/walls/bottomside"]
+margin_left = -8.0
+margin_top = -48.0
+margin_right = 76.0
+margin_bottom = -28.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+stretch_mode = 2
+
+[node name="vw4" type="TextureRect" parent="map 1 2/walls/bottomside"]
+margin_left = 76.0
+margin_top = -48.0
+margin_right = 92.0
+margin_bottom = -28.0
+mouse_filter = 2
+texture = ExtResource( 13 )
+stretch_mode = 2
+
+[node name="h1" type="TextureRect" parent="map 1 2/walls/bottomside"]
+margin_left = -64.0
+margin_top = -48.0
+margin_right = -60.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 5 )
+stretch_mode = 2
+
+[node name="h2" type="TextureRect" parent="map 1 2/walls/bottomside"]
+margin_left = 92.0
+margin_top = -48.0
+margin_right = 96.0
+margin_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource( 5 )
+stretch_mode = 2
+
+[node name="h3" type="TextureRect" parent="map 1 2/walls/bottomside"]
+margin_left = 60.0
+margin_top = -48.0
+margin_right = 64.0
+margin_bottom = 12.0
+mouse_filter = 2
+texture = ExtResource( 5 )
+stretch_mode = 2
+
+[node name="wall" type="TextureRect" parent="map 1 2/walls/bottomside/h3"]
+margin_top = 40.0
+margin_right = 4.0
+margin_bottom = 60.0
+mouse_filter = 2
+texture = ExtResource( 3 )
+expand = true
+stretch_mode = 2
+
+[node name="objects" type="Node2D" parent="map 1 2"]
+
+[node name="sofa1" type="Sprite" parent="map 1 2/objects"]
+position = Vector2( 0, -10 )
+texture = ExtResource( 1 )
+
+[node name="toilet1" type="Sprite" parent="map 1 2/objects"]
+position = Vector2( 70, -26 )
+texture = ExtResource( 10 )
+
+[node name="table1" type="Sprite" parent="map 1 2/objects"]
+position = Vector2( -43, -16 )
+z_index = 1
+texture = ExtResource( 9 )
+
+[node name="tv1" type="Sprite" parent="map 1 2/objects"]
+position = Vector2( -144, -85 )
+z_index = 1
+texture = ExtResource( 7 )
+offset = Vector2( 101, 61 )
+
+[node name="fridge1" type="Sprite" parent="map 1 2/objects"]
+position = Vector2( 49, -30 )
+texture = ExtResource( 11 )
+
+[node name="ceiling" type="Node2D" parent="map 1 2"]
+visible = false
+z_index = 1
+script = ExtResource( 14 )
+anotherSpritesPath = NodePath("../walls/topside")
+
+[node name="Area2D" type="Area2D" parent="map 1 2/ceiling"]
+position = Vector2( 16, 0 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map 1 2/ceiling/Area2D"]
+visible = false
+position = Vector2( 0, 8 )
+shape = SubResource( 1 )
+
+[node name="TextureRect" type="TextureRect" parent="map 1 2/ceiling"]
+margin_left = -64.0
+margin_top = -48.0
+margin_right = 96.0
+margin_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource( 12 )
+stretch_mode = 2
+
+[node name="Tween" type="Tween" parent="map 1 2/ceiling"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="map 1 2"]
+
+[node name="t v1" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( -53.5, 42 )
+shape = SubResource( 2 )
+
+[node name="b v1" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( 16, -30 )
+shape = SubResource( 3 )
+
+[node name="b h1" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( -62, 6 )
+shape = SubResource( 4 )
+
+[node name="b h2" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( 94, 6 )
+shape = SubResource( 4 )
+
+[node name="b h3" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( 62, -8 )
+shape = SubResource( 5 )
+
+[node name="sofa1" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( 0, -8 )
+rotation = 1.5708
+shape = SubResource( 6 )
+
+[node name="t v2" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( 33.5, 42 )
+shape = SubResource( 7 )
+
+[node name="doorAreaTile" type="Area2D" parent="map 1 2/StaticBody2D"]
+script = ExtResource( 8 )
+doorSpritePath = NodePath("../../walls/topside/vd2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map 1 2/StaticBody2D/doorAreaTile"]
+position = Vector2( -36, 42 )
+shape = SubResource( 8 )
+
+[node name="toilet1" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( 70, -23 )
+rotation = 1.5708
+shape = SubResource( 9 )
+
+[node name="table1" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( -43, -13.5 )
+shape = SubResource( 10 )
+
+[node name="tv1" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( -43, -20 )
+rotation = 1.5708
+z_index = 1
+shape = SubResource( 11 )
+
+[node name="fridge1" type="CollisionShape2D" parent="map 1 2/StaticBody2D"]
+position = Vector2( 49, -28.5 )
+shape = SubResource( 12 )
+
+[node name="YSort" type="YSort" parent="map 1 2"]
+
+[node name="base_zombie" parent="map 1 2/YSort" instance=ExtResource( 18 )]
+position = Vector2( -36, 66 )
+
+[node name="base_human2" parent="map 1 2/YSort" instance=ExtResource( 17 )]
+position = Vector2( 78, -7 )
+
+[node name="movementModule" parent="map 1 2/YSort/base_human2" index="3"]
+speed = 95.0
+
+[node name="reactionArea" parent="map 1 2/YSort/base_human2" instance=ExtResource( 16 )]
+
+[node name="1" type="Node2D" parent="map 1 2/YSort/base_human2/reactionArea/targetPositionVisual" index="0"]
+position = Vector2( -10, 39 )
+
+[node name="2" type="Node2D" parent="map 1 2/YSort/base_human2/reactionArea/targetPositionVisual" index="1"]
+position = Vector2( -46, 11 )
+
+[node name="3" type="Node2D" parent="map 1 2/YSort/base_human2/reactionArea/targetPositionVisual" index="2"]
+position = Vector2( -10, 39 )
+
+[node name="4" type="Node2D" parent="map 1 2/YSort/base_human2/reactionArea/targetPositionVisual" index="3"]
+position = Vector2( 8, 11 )
+
+[node name="quota" type="Node" parent="map 1 2"]
+script = ExtResource( 19 )
+quotaIndex = 1
+
+[editable path="map 1 1/YSort/base_human"]
+[editable path="map 1 1/YSort/base_human/reactionArea"]
+[editable path="map 1 1/YSort/base_human2"]
+[editable path="map 1 1/YSort/base_human2/reactionArea"]
+[editable path="map 1 2/YSort/base_human2"]
+[editable path="map 1 2/YSort/base_human2/reactionArea"]

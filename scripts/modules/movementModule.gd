@@ -27,6 +27,7 @@ onready var host: Node2D = get_parent()
 onready var tween: Tween = $Tween
 onready var tweenForStaticAnimation: Tween
 onready var tweenForRun: Tween
+onready var dust_particles = $dustParticles
 
 signal endTurn
 signal wasInfected
@@ -78,6 +79,7 @@ func start_run_animation():
 	
 	tweenForRun.repeat = true
 	tweenForRun.start()
+	dust_particles.emitting = true
 
 func stop_run_animation():
 	if !enableAnimations: return
@@ -88,6 +90,7 @@ func stop_run_animation():
 	sprite.rotation = 0.0
 	shadowSprite.scale = Vector2.ONE
 	tweenForStaticAnimation.start()
+	dust_particles.emitting = false
 
 func _physics_process(delta):
 	if !has_target || target_queue.size() == 0 || !Global.simulating: return

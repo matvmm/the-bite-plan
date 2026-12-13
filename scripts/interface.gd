@@ -5,6 +5,7 @@ onready var startButton = $all/right/vbox/startButton
 onready var shadow_texturerect = $shadow
 onready var shader_colorrect = $shader
 onready var quota_label = $all/top/quotaLabel
+onready var hvs_texturerect = $hvs
 
 onready var tween = $Tween
 
@@ -15,8 +16,10 @@ func _ready():
 #	quota_label.bbcode_text = Global.quotaTR["human"] % Global.quota["human"]
 	
 	show()
+	hvs_texturerect.modulate.a = 0.0
 	shadow_texturerect.show()
 	shader_colorrect.show()
+	hvs_texturerect.show()
 
 func _on_start_button_pressed():
 	Global.simulating = not Global.simulating
@@ -26,6 +29,7 @@ func _on_start_button_pressed():
 #		startButton.text = "STOP"
 		startButton.icon = load("res://sprites/buttons/stop_button1.png")
 		tween.interpolate_property(all_control, "modulate:a", all_control.modulate.a, 0.4, 0.2)
+		tween.interpolate_property(hvs_texturerect, "modulate:a", hvs_texturerect.modulate.a, 0.05, 0.2)
 		tween.start()
 	else:
 		Global.emit_signal("stopSimulate")
@@ -33,6 +37,7 @@ func _on_start_button_pressed():
 #		startButton.text = "START"
 		startButton.icon = load("res://sprites/buttons/start_button1.png")
 		tween.interpolate_property(all_control, "modulate:a", all_control.modulate.a, 1.0, 0.2)
+		tween.interpolate_property(hvs_texturerect, "modulate:a", hvs_texturerect.modulate.a, 0.00, 0.2)
 		tween.start()
 
 func _on_stop_button_pressed():

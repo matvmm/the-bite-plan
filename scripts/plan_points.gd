@@ -5,8 +5,8 @@ var lines: Dictionary = {}
 var select_mode: bool = false
 
 
-func update_line(zombie_id: int, pos_array: Array):
-	if !lines.has(zombie_id): create_line(zombie_id)
+func update_line(zombie_id: int, pos_array: Array, color: Color = Color.red):
+	if !lines.has(zombie_id): create_line(zombie_id, color)
 	
 	var pool_array = PoolVector2Array()
 	for i in pos_array:
@@ -14,7 +14,7 @@ func update_line(zombie_id: int, pos_array: Array):
 	
 	lines[zombie_id].points = pool_array
 
-func create_line(zombie_id: int):
+func create_line(zombie_id: int, color: Color = Color.red):
 	var new_line = Line2D.new()
 	new_line.z_index = -2
 	new_line.width = 2.0

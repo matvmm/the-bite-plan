@@ -3,8 +3,12 @@ extends Node
 
 var quotaList: Array = [
 	{   # index: 0
-		"infected": 1,
+		"infected": 2,
 		"plan points": 3,
+	},
+	{   # index: 1
+		"infected": 1,
+		"plan points": 2,
 	},
 ]
 var quotaTR: Dictionary = {
@@ -21,6 +25,7 @@ var infected: int = 0
 signal startSimulate
 signal stopSimulate
 signal updateQuotaStats
+signal completed
 
 
 func next_day():
