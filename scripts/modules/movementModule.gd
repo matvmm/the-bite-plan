@@ -1,9 +1,11 @@
 # -- movementModule.gd -- #
+# |- Tween
 extends Node2D
 
 export(float) var speed = 75.0
 export(float) var acceleration = 5.0
 export(bool) var infected = false
+export(bool) var enableAnimations = true
 
 export(bool) var startTargetMovementOnStartSimulating = false
 
@@ -22,6 +24,8 @@ var base_acceleration: float
 var start_infected: bool
 
 onready var host: Node2D = get_parent()
+onready var tween: Tween = $Tween
+onready var tweenForStaticAnimation: Tween
 
 signal endTurn
 signal wasInfected
@@ -35,6 +39,17 @@ func _ready():
 	isZombie = true if host.is_in_group("zombie") else false
 	if startTargetMovementOnStartSimulating: Global.connect("startSimulate", self, "start_movement")
 	Global.connect("stopSimulate", self, "reset_movement")
+	if enableAnimations:
+		var tweenForStaticAnimationI: Tween = Tween.new()
+		add_child(tweenForStaticAnimationI)
+		tweenForStaticAnimation = tweenForStaticAnimationI
+		start_animations()
+
+func start_animations():
+	tweenForStaticAnimation.interpolate_property(host.sprite, "scale", Vector2(0.95, 1.00), Vector2(1.00, 0.95), 0.2, Tween.TRANS_CIRC, Tween.EASE_IN_OUT)
+	tweenForStaticAnimation.interpolate_property(host.sprite, "scale", Vector2(1.00, 0.95), Vector2(0.95, 1.00), 0.2, Tween.TRANS_CIRC, Tween.EASE_IN_OUT, 0.2)
+	tweenForStaticAnimation.repeat = true
+	tweenForStaticAnimation.start()
 
 func _physics_process(delta):
 	if !has_target || target_queue.size() == 0 || !Global.simulating: return
