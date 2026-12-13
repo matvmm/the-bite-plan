@@ -85,6 +85,8 @@ func next_target_step():
 
 func _host_end_turn():
 	reacting = true
+	timer.start()
+	call_deferred("_on_timer_timeout")
 
 func _on_start_simulate():
 	print(host.name, " _on_start_simulate called")
