@@ -10,6 +10,22 @@ var quotaList: Array = [
 		"infected": 1,
 		"plan points": 2,
 	},
+	{   # index: 2
+		"infected": 2,
+		"plan points": 1,
+	},
+	{   # index: 3
+		"infected": 3,
+		"plan points": 3,
+	},
+	{   # index: 4
+		"infected": 2,
+		"plan points": 1,
+	},
+	{   # index: 5
+		"infected": 1,
+		"plan points": 7,
+	},
 ]
 var quotaTR: Dictionary = {
 	"infected": "Infected: %d / %d",
@@ -17,7 +33,7 @@ var quotaTR: Dictionary = {
 }
 
 var simulating: bool = false
-var day: int = 1
+var day: int = 2
 
 # quota stats
 var infected: int = 0
@@ -30,12 +46,13 @@ signal zombieSelected
 signal zombieUnselected
 
 
-func next_day():
+func next_day(with_change_scene: bool = true):
 	simulating = false
 	day += 1
 	reset_quota_stats()
 	
-	get_tree().change_scene("res://scenes/betweenDays.tscn")
+	if with_change_scene:
+		fade_screen(0.0, 1.0, "res://scenes/betweenDays.tscn")
 
 func reset_quota_stats():
 	infected = 0
@@ -75,11 +92,42 @@ func check_quota_option_done(index: int, option: String):
 		"plan points":
 			return current["plan points"] <= target["plan points"] && current["plan points"] > 0
 
+func fade_screen(from: float, to: float, change_scene_path: String = "none", time: float = 0.5, color: Color = Color.black):
+	var fade_colorrect = ColorRect.new()
+	fade_colorrect.color = color
+	fade_colorrect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade_colorrect.set_anchors_preset(Control.PRESET_WIDE)
+	
+	var canvas_layer = CanvasLayer.new()
+	canvas_layer.layer = 100
+	get_tree().current_scene.add_child(canvas_layer)
+	canvas_layer.add_child(fade_colorrect)
+	
+	var tween = Tween.new()
+	fade_colorrect.add_child(tween)
+	
+	tween.interpolate_property(fade_colorrect, "modulate:a", from, to, time, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+	tween.start()
+	yield(get_tree().create_timer(time), "timeout")
+	
+	canvas_layer.queue_free()
+	
+	if change_scene_path != "none":
+		get_tree().change_scene(change_scene_path)
+
 func get_os():
 	if OS.has_touchscreen_ui_hint():
 		return "mobile"
 	else:
 		return "pc"
+
+func _input(event):
+	if   event.is_action_pressed("RESTART"):
+		reset_quota_stats()
+		simulating = false
+		get_tree().change_scene(get_tree().current_scene.filename)
+	elif event.is_action_pressed("QUIT"):
+		get_tree().quit()
 
 func _ready():
 	connect("stopSimulate", self, "reset_quota_stats")

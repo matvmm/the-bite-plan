@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/test1.png-6c8f3e4e6f97558d46d90a1b884df648.stex"
+path="res://.import/floor3.png-762d9599aec2c2b06c534c33cfe0c6a2.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/tiles/floor/test1.png"
-dest_files=[ "res://.import/test1.png-6c8f3e4e6f97558d46d90a1b884df648.stex" ]
+source_file="res://sprites/tiles/floor/floor3.png"
+dest_files=[ "res://.import/floor3.png-762d9599aec2c2b06c534c33cfe0c6a2.stex" ]
 
 [params]
 
@@ -19,7 +19,7 @@ compress/lossy_quality=0.7
 compress/hdr_mode=0
 compress/bptc_ldr=0
 compress/normal_map=0
-flags/repeat=1
+flags/repeat=0
 flags/filter=false
 flags/mipmaps=false
 flags/anisotropic=false

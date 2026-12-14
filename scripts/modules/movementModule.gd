@@ -188,3 +188,5 @@ func uninfect():
 	if host.is_in_group("zombie"): host.remove_from_group("zombie")
 	host.add_to_group("human")
 	host.collision_layer = 8   # = 4 layer
+	if host.has_node("killModule"):
+		host.get_node("killModule").queue_free()

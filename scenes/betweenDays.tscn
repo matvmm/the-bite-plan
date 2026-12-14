@@ -17,6 +17,7 @@ script = ExtResource( 1 )
 [node name="dayLabel" type="Label" parent="CanvasLayer"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+rect_pivot_offset = Vector2( 120, 120 )
 custom_fonts/font = SubResource( 1 )
 text = "DAY XX"
 align = 1

@@ -58,4 +58,11 @@ func _on_zombie_selected():
 	remove_plan_points_button.show()
 
 func _on_zombie_unselected():
-	remove_plan_points_button.hide()
+	var any_selected = false
+	for i in get_tree().get_nodes_in_group("zombie"):
+		if "selected" in i && i.selected:
+			any_selected = true
+			break
+	
+	if !any_selected:
+		remove_plan_points_button.hide()

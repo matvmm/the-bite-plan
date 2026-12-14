@@ -5,9 +5,10 @@ extends Node2D
 func take_random_map(with_unpack: bool = true):
 	var available_maps = []
 	
-	for child in get_children():
-		if child.name.begins_with("map " + str(Global.day) + " "):
-			available_maps.append(child)
+	for i in get_children():
+		i.hide()
+		if i.name.begins_with("map " + str(Global.day) + " "):
+			available_maps.append(i)
 	
 	if available_maps.size() == 0:
 		print("no maps found for day ",  Global.day)
@@ -25,6 +26,10 @@ func unpack_map(map: Node2D):
 	map.global_position = Vector2.ZERO
 	map.show()
 	map.name = "map"
+	
+	var canvasModulate = get_tree().current_scene.get_node_or_null("CanvasModulate")
+	if canvasModulate && "modulate_color" in map:
+		canvasModulate.color = map.modulate_color
 	
 #	var ysort: YSort = map.get_node_or_null("YSort")
 #	if ysort:

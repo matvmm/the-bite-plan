@@ -11,13 +11,15 @@ onready var next_day_button = $CanvasLayer/all/right/vbox/nextDay
 
 
 func _ready():
+	Global.connect("updateQuotaStats", self, "update_quota_text")
+	next_day_button.connect("pressed", self, "_on_next_day_button_pressed")
+	
 	take_map()
 	update_quota_text()
 	
 	next_day_button.hide()
 	
-	Global.connect("updateQuotaStats", self, "update_quota_text")
-	next_day_button.connect("pressed", self, "_on_next_day_button_pressed")
+	Global.fade_screen(1.0, 0.0)
 
 func take_map():
 	var allmaps: Node2D = load("res://scenes/all maps.tscn").instance()

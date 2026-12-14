@@ -18,6 +18,9 @@ func _ready():
 	area.connect("body_entered", self, "_on_body_entered")
 	area.connect("body_exited", self, "_on_body_exited")
 	Global.connect("startSimulate", self, "_on_start_simulate")
+	
+	yield(get_tree().create_timer(1.0), "timeout")
+	call_deferred("_on_start_simulate")
 
 func _on_body_entered(body: Node2D):
 	if !Global.simulating || alreadyVisible: return
@@ -29,11 +32,19 @@ func _on_body_entered(body: Node2D):
 		alreadyVisible = true
 
 func _on_start_simulate():
-	if area.get_overlapping_bodies().size() > 0:
-		for i in area.get_overlapping_bodies():
-			if i.is_in_group("zombie"): return
+	var zombie_inside = false
+	for i in area.get_overlapping_bodies():
+		if i.is_in_group("zombie"):
+			zombie_inside = true
+			break
 	
-	tween.interpolate_property(sprite, "modulate:a", sprite.modulate.a, 1.0, 0.15)
-	tween.interpolate_property(anotherSprites, "modulate:a", anotherSprites.modulate.a, 1.0, 0.15)
-	tween.start()
-	alreadyVisible = false
+	if zombie_inside:
+		tween.interpolate_property(sprite, "modulate:a", sprite.modulate.a, 0.0, 0.15)
+		tween.interpolate_property(anotherSprites, "modulate:a", anotherSprites.modulate.a, 0.5, 0.15)
+		tween.start()
+		alreadyVisible = true
+	else:
+		tween.interpolate_property(sprite, "modulate:a", sprite.modulate.a, 1.0, 0.15)
+		tween.interpolate_property(anotherSprites, "modulate:a", anotherSprites.modulate.a, 1.0, 0.15)
+		tween.start()
+		alreadyVisible = false

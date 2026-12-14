@@ -12,6 +12,7 @@ var is_mouse_pressing: bool = false
 var base_texture: Texture
 
 onready var sprite = $Sprite
+onready var shadow_sprite = $shadowSprite
 
 onready var plan_points: Node2D = get_tree().current_scene.get_node_or_null("plan_points")
 onready var movementModule: Node2D = get_node_or_null("movementModule")
@@ -128,6 +129,7 @@ func select():
 	Global.emit_signal("zombieSelected")
 	if plan_points: plan_points.enable_select_mode(get_instance_id())
 	sprite.modulate.b = 0.5
+	shadow_sprite.modulate = Color(0.5, 0.5, 0.25, 1.0)
 	for i in get_tree().get_nodes_in_group("zombie"):
 		if i != self && i.has_method("unselect"): i.unselect()
 
@@ -136,4 +138,5 @@ func unselect():
 	Global.emit_signal("zombieUnselected")
 	if plan_points: plan_points.disable_select_mode(get_instance_id())
 	sprite.modulate.b = 1.0
+	shadow_sprite.modulate = Color(0.0, 0.0, 0.0, 1.0)
 #	if target_queue.size() > 0: remove_target(target_queue[target_queue.size()-1])
