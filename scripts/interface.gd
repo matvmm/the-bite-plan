@@ -6,12 +6,15 @@ onready var shadow_texturerect = $shadow
 onready var shader_colorrect = $shader
 onready var quota_label = $all/top/quotaLabel
 onready var hvs_texturerect = $hvs
-
+onready var remove_plan_points_button = $all/right/vbox/removePlanPointsButton
 onready var tween = $Tween
 
 
 func _ready():
 	startButton.connect("pressed", self, "_on_start_button_pressed")
+	remove_plan_points_button.connect("pressed", self, "_on_remove_plan_points_button_pressed")
+	Global.connect("zombieSelected", self, "_on_zombie_selected")
+	Global.connect("zombieUnselected", self, "_on_zombie_unselected")
 	
 #	quota_label.bbcode_text = Global.quotaTR["human"] % Global.quota["human"]
 	
@@ -43,3 +46,16 @@ func _on_start_button_pressed():
 func _on_stop_button_pressed():
 	Global.emit_signal("stopSimulate")
 	Global.simulating = false
+
+func _on_remove_plan_points_button_pressed():
+	for i in get_tree().get_nodes_in_group("zombie"):
+		if "selected" in i:
+			if i.selected:
+				i.remove_all_targets()
+				break
+
+func _on_zombie_selected():
+	remove_plan_points_button.show()
+
+func _on_zombie_unselected():
+	remove_plan_points_button.hide()

@@ -26,6 +26,8 @@ signal startSimulate
 signal stopSimulate
 signal updateQuotaStats
 signal completed
+signal zombieSelected
+signal zombieUnselected
 
 
 func next_day():

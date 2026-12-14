@@ -11,7 +11,8 @@ func take_random_map(with_unpack: bool = true):
 	
 	if available_maps.size() == 0:
 		print("no maps found for day ",  Global.day)
-		return null
+		queue_free()
+		return
 	
 	randomize()
 	var random_index = randi() % available_maps.size()

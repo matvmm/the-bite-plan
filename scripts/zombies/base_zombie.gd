@@ -110,8 +110,22 @@ func remove_target(target: Vector2):
 	print("Removed target point: " + str(target))
 	return s
 
+func remove_all_targets():
+	movementModule.target_queue.clear()
+	
+	for i in get_tree().get_nodes_in_group("plan point"):
+		if i.get_meta("zombie_id") == get_instance_id():
+			i.remove_point()
+#			i.queue_free()
+	
+	if plan_points:
+		plan_points.remove_line(get_instance_id())
+	
+	print("Removed all target points")
+
 func select():
 	selected = true
+	Global.emit_signal("zombieSelected")
 	if plan_points: plan_points.enable_select_mode(get_instance_id())
 	sprite.modulate.b = 0.5
 	for i in get_tree().get_nodes_in_group("zombie"):
@@ -119,6 +133,7 @@ func select():
 
 func unselect():
 	selected = false
+	Global.emit_signal("zombieUnselected")
 	if plan_points: plan_points.disable_select_mode(get_instance_id())
 	sprite.modulate.b = 1.0
 #	if target_queue.size() > 0: remove_target(target_queue[target_queue.size()-1])

@@ -22,9 +22,10 @@ func _init():
 	add_to_group("camera")
 
 func _ready():
-	if get_tree().get_first_node_in_group("zombie"): global_position = get_tree().get_first_node_in_group("zombie").global_position
 	rem_zoom_button.connect("button_down", self, "_on_rem_zoom_button_button_down")
 	add_zoom_button.connect("button_down", self, "_on_add_zoom_button_button_down")
+#	yield(get_tree().create_timer(0.1), "timeout")
+#	if get_tree().get_first_node_in_group("zombie"): global_position = get_tree().get_first_node_in_group("zombie").global_position
 
 func shake(intensity: float = 2.0, duration: float = 0.3):
 	shake_intensity = intensity
