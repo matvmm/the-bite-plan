@@ -18,6 +18,7 @@ var has_target: bool = false
 var step_dir: int = 1
 var endTurn_emited: bool = false
 var isZombie: bool = false
+var shooted: bool = false
 
 var base_speed: float
 var base_acceleration: float
@@ -53,6 +54,8 @@ func _ready():
 		start_static_animations()
 
 func start_static_animations():
+	if shooted: return
+	
 	var sprite = host.get_node("Sprite")
 	tweenForStaticAnimation.interpolate_property(sprite, "scale", Vector2(0.95, 1.00), Vector2(1.00, 0.95), 0.75, Tween.TRANS_CIRC, Tween.EASE_IN_OUT)
 	tweenForStaticAnimation.interpolate_property(sprite, "scale", Vector2(1.00, 0.95), Vector2(0.95, 1.00), 0.75, Tween.TRANS_CIRC, Tween.EASE_IN_OUT, 0.75)
@@ -60,7 +63,8 @@ func start_static_animations():
 	tweenForStaticAnimation.start()
 
 func start_run_animation():
-	if !enableAnimations: return
+	if !enableAnimations || shooted: return
+	
 	var sprite = host.get_node("Sprite")
 	var shadowSprite = host.get_node("shadowSprite")
 	tweenForStaticAnimation.stop_all()
@@ -83,6 +87,7 @@ func start_run_animation():
 
 func stop_run_animation():
 	if !enableAnimations: return
+	
 	var sprite = host.get_node("Sprite")
 	var shadowSprite = host.get_node("shadowSprite")
 	tweenForRun.stop_all()
@@ -93,7 +98,7 @@ func stop_run_animation():
 	dust_particles.emitting = false
 
 func _physics_process(delta):
-	if !has_target || target_queue.size() == 0 || !Global.simulating: return
+	if !has_target || target_queue.size() == 0 || !Global.simulating || shooted: return
 	
 	if target_queue.size()-1 >= current_queue_num:
 		target_position = target_queue[current_queue_num]
@@ -143,6 +148,9 @@ func reset_movement():
 	step_dir = 1
 	vel = Vector2.ZERO
 	host.global_position = start_position
+	host.show()
+	shooted = false
+	if host.has_node("Sprite"): host.get_node("Sprite").rotation_degrees = 0.0
 	uninfect()
 	if enableAnimations: stop_run_animation()
 	if "base_texture" in host: host.sprite.texture = host.base_texture

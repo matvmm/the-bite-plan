@@ -19,7 +19,7 @@ func _ready():
 	area.connect("body_exited", self, "_on_body_exited")
 	Global.connect("startSimulate", self, "_on_start_simulate")
 	
-	yield(get_tree().create_timer(1.0), "timeout")
+	yield(get_tree().create_timer(0.25), "timeout")
 	call_deferred("_on_start_simulate")
 
 func _on_body_entered(body: Node2D):

@@ -8,6 +8,7 @@
 extends Node2D
 
 export(String) var reactTo = "zombie"
+export(float) var timeToReact = 0.1
 export(Array) var reactTargetQueue = []
 export(NodePath) var targetPositionVisualPath
 
@@ -39,12 +40,19 @@ func _ready():
 	print("Host: ", host.name, " targetPositionVisual: ", targetPositionVisual)
 	print("Final queue for ", host.name, ": ", reactTargetQueue)
 	
+	timer.wait_time = timeToReact
+	
 	timer.connect("timeout", self, "_on_timer_timeout")
 	Global.connect("stopSimulate", self, "_stop_simulate")
 	Global.connect("startSimulate", self, "_on_start_simulate")
 	movementModule.connect("endTurn", self, "_host_end_turn")
 	movementModule.connect("wasInfected", self, "give_movement_module_full_queue")
 	area.connect("body_entered", self, "_on_body_entered")
+
+func _draw():
+	if !Global.settings["show_zones"]: return
+	
+	draw_circle(to_local(collision_shape.global_position), collision_shape.shape.radius, Color(1.0, 1.0, 1.0, 0.25 if !Global.simulating else 0.1))
 
 func _on_timer_timeout():
 	if !reacting: return
@@ -92,12 +100,17 @@ func _on_start_simulate():
 	print(host.name, " _on_start_simulate called")
 	timer.start()
 	reacting = true
+	update()
 
 func _stop_simulate():
 	print(host.name, " _stop_simulate called")
 	timer.stop()
 	currentStep = 1
 	reacting = false
+	update()
+
+func _process(delta):
+	update()
 
 func give_movement_module_full_queue():
 	if movementModule:

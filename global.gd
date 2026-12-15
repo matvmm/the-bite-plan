@@ -26,6 +26,10 @@ var quotaList: Array = [
 		"infected": 1,
 		"plan points": 7,
 	},
+	{   # index: 5
+		"infected": 1,
+		"plan points": 3,
+	},
 ]
 var quotaTR: Dictionary = {
 	"infected": "Infected: %d / %d",
@@ -33,7 +37,15 @@ var quotaTR: Dictionary = {
 }
 
 var simulating: bool = false
-var day: int = 2
+var day: int = 1
+
+# settings
+var settings: Dictionary = {
+	"sound_volume": 0.0,
+	"music_volume": 0.0,
+	"allow_weather": true,
+	"show_zones": false,
+}
 
 # quota stats
 var infected: int = 0

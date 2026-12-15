@@ -4,17 +4,25 @@ export(String) var killTo = "human"
 export(PackedScene) var killModuleScene = load("res://scenes/modules/killModule.tscn")
 export(PackedScene) var bloodVisualScene = load("res://scenes/bloodVisual.tscn")
 
+var canKill: bool = true
 var exceptions: Array = []
 
 onready var area = $Area2D
 onready var collision_shape = $Area2D/CollisionShape2D
 onready var host: Node2D = get_parent()
 
+
 func _ready():
 	area.connect("body_entered", self, "_on_body_entered")
+	Global.connect("stopSimulate", self, "_on_stop_simulate")
+
+func _draw():
+	if !Global.settings["show_zones"]: return
+	
+	draw_circle(to_local(collision_shape.global_position), collision_shape.shape.radius, Color(1.0, 0.5, 0.5, 0.25 if !Global.simulating else 0.1))
 
 func _on_body_entered(body: Node2D):
-	if !Global.simulating: return
+	if !Global.simulating || !canKill: return
 	
 	for i in exceptions: if body.get_instance_id() == i: return
 	if body.is_in_group(killTo) && body != host:
@@ -29,6 +37,8 @@ func _on_body_entered(body: Node2D):
 			body.get_node("movementModule").acceleration *= 0.75
 			body.get_node("movementModule").infect()
 			body.get_node("movementModule").start_movement()
+		if body.has_node("shotgunModule"):
+			body.get_node("shotgunModule").shootTo = "human"
 		if !body.has_node("killModule"):
 			var killModule: Node2D = killModuleScene.instance()
 			body.add_child(killModule)
@@ -46,3 +56,9 @@ func _on_body_entered(body: Node2D):
 		
 		Global.infected += 1
 		Global.emit_signal("updateQuotaStats")
+
+func _on_stop_simulate():
+	canKill = true
+
+func _process(delta):
+	update()

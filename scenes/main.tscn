@@ -100,10 +100,11 @@ position = Vector2( -120, -64 )
 script = ExtResource( 2 )
 
 [node name="rain" type="CPUParticles2D" parent="Camera2D/weatherParticles"]
-position = Vector2( 120, -64 )
-amount = 32
+position = Vector2( 120, -184 )
+amount = 48
+lifetime = 2.0
 preprocess = 1.0
-speed_scale = 3.5
+speed_scale = 1.5
 local_coords = false
 texture = SubResource( 29 )
 emission_shape = 2
@@ -115,7 +116,7 @@ initial_velocity = 100.0
 initial_velocity_random = 0.2
 angular_velocity = 25.0
 angular_velocity_random = 0.2
-angle = 5.0
+angle = 3.0
 scale_amount = 1.5
 scale_amount_random = 1.0
 color = Color( 1, 1, 1, 0.5 )
