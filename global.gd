@@ -4,7 +4,7 @@ extends Node
 var quotaList: Array = [
 	{   # index: 0
 		"infected": 2,
-		"plan points": 3,
+		"plan points": 4,
 	},
 	{   # index: 1
 		"infected": 1,
@@ -26,9 +26,13 @@ var quotaList: Array = [
 		"infected": 1,
 		"plan points": 7,
 	},
-	{   # index: 5
+	{   # index: 6
 		"infected": 1,
 		"plan points": 3,
+	},
+	{   # index: 7
+		"infected": 3,
+		"plan points": 10,
 	},
 ]
 var quotaTR: Dictionary = {
@@ -41,7 +45,7 @@ var day: int = 1
 
 # settings
 var settings: Dictionary = {
-	"sound_volume": 0.0,
+	"sound_volume": 5.0,
 	"music_volume": 0.0,
 	"allow_weather": true,
 	"show_zones": false,

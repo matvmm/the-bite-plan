@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/zombie_kill1.mp3-9186fbc859415c95f97aaa783e7ede53.mp3str"
+
+[deps]
+
+source_file="res://sounds/zombie_kill1.mp3"
+dest_files=[ "res://.import/zombie_kill1.mp3-9186fbc859415c95f97aaa783e7ede53.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

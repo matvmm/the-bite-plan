@@ -15,7 +15,6 @@ func _ready():
 	remove_plan_points_button.connect("pressed", self, "_on_remove_plan_points_button_pressed")
 	Global.connect("zombieSelected", self, "_on_zombie_selected")
 	Global.connect("zombieUnselected", self, "_on_zombie_unselected")
-	
 #	quota_label.bbcode_text = Global.quotaTR["human"] % Global.quota["human"]
 	
 	show()

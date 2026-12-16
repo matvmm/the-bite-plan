@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/shotgun1.mp3-70787036649a0c08132c5cdcba8859a9.mp3str"
+
+[deps]
+
+source_file="res://sounds/shotgun1.mp3"
+dest_files=[ "res://.import/shotgun1.mp3-70787036649a0c08132c5cdcba8859a9.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

@@ -29,6 +29,7 @@ onready var tween: Tween = $Tween
 onready var tweenForStaticAnimation: Tween
 onready var tweenForRun: Tween
 onready var dust_particles = $dustParticles
+onready var sound = $sound
 
 signal endTurn
 signal wasInfected
@@ -81,6 +82,10 @@ func start_run_animation():
 	tweenForRun.interpolate_property(sprite, "rotation", 0.1, -0.1, phase_duration, Tween.TRANS_SINE, Tween.EASE_IN_OUT, phase_duration)
 	tweenForRun.interpolate_property(shadowSprite, "scale", Vector2.ONE*0.8, Vector2.ONE, phase_duration, Tween.TRANS_SINE, Tween.EASE_IN, phase_duration)
 	
+	sound.volume_db = Global.settings["sound_volume"]+1.0
+	sound.pitch_scale = phase_duration*7
+	sound.play()
+	
 	tweenForRun.repeat = true
 	tweenForRun.start()
 	dust_particles.emitting = true
@@ -94,6 +99,7 @@ func stop_run_animation():
 	sprite.position = Vector2.ZERO
 	sprite.rotation = 0.0
 	shadowSprite.scale = Vector2.ONE
+	sound.stop()
 	tweenForStaticAnimation.start()
 	dust_particles.emitting = false
 

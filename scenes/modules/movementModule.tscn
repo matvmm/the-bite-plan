@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://scripts/modules/movementModule.gd" type="Script" id=1]
+[ext_resource path="res://sounds/walk1.mp3" type="AudioStream" id=2]
 
 [sub_resource type="Curve" id=1]
 _data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
@@ -31,3 +32,6 @@ scale_amount_random = 1.0
 scale_amount_curve = SubResource( 1 )
 color = Color( 0.5, 0.5, 0.5, 1 )
 color_ramp = SubResource( 2 )
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 2 )

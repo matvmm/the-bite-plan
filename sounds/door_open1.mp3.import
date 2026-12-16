@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/door_open1.mp3-32ea1947cd58f97f4bf336ec972a647e.mp3str"
+
+[deps]
+
+source_file="res://sounds/door_open1.mp3"
+dest_files=[ "res://.import/door_open1.mp3-32ea1947cd58f97f4bf336ec972a647e.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

@@ -8,6 +8,10 @@ extends Node2D
 export(String) var shootTo = "zombie"
 export(float) var reloadTime = 1.0
 export(PackedScene) var bloodVisualScene = load("res://scenes/bloodVisual.tscn")
+export(Array) var shotgunSounds = [
+	preload("res://sounds/shotgun1.mp3"),
+	preload("res://sounds/shotgun_reloaded1.mp3")
+]
 
 var canShoot: bool = true
 var start_shootTo: String
@@ -19,6 +23,7 @@ onready var collision_shape = $Area2D/CollisionShape2D
 onready var timer = $Timer
 onready var tween = $Tween
 onready var cpu_particles_2d = $CPUParticles2D
+onready var sound = $sound
 
 
 func _ready():
@@ -48,6 +53,10 @@ func _on_timeout():
 	sprite.flip_h = false
 	tween.start()
 	
+	sound.volume_db = Global.settings["sound_volume"]-5.0
+	sound.stream = shotgunSounds[1]
+	sound.play()
+	
 	if area.get_overlapping_bodies().size() > 0:
 		for i in area.get_overlapping_bodies():
 			_on_body_entered(i)
@@ -70,6 +79,10 @@ func shoot(body: Node2D):
 	if body.is_in_group("zombie"): bloodVisual.color = Color.green
 	get_tree().current_scene.add_child(bloodVisual)
 	bloodVisual.global_position = body.global_position
+	
+	sound.volume_db = Global.settings["sound_volume"]-5.0
+	sound.stream = shotgunSounds[0]
+	sound.play()
 	
 	sprite.show()
 	if "global_position" in body:

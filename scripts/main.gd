@@ -2,20 +2,26 @@
 extends Node2D
 
 var currentQuotaIndex: int
+var currentSpeedGame: int = 0
 
 onready var canvas_layer = $CanvasLayer
 onready var quota_label = $CanvasLayer/all/top/quotaLabel
 onready var quota_completed_label = $CanvasLayer/all/top/quotaCompletedLabel
 onready var tween_canvas_layer = $CanvasLayer/Tween
 onready var next_day_button = $CanvasLayer/all/right/vbox/nextDay
+onready var speed_button = $CanvasLayer/all/bottom/speedButton
 
 
 func _ready():
 	Global.connect("updateQuotaStats", self, "update_quota_text")
+	Global.connect("startSimulate", self, "_on_start_simulate")
+	Global.connect("stopSimulate", self, "_on_stop_simulate")
 	next_day_button.connect("pressed", self, "_on_next_day_button_pressed")
+	speed_button.connect("pressed", self, "_on_speed_button_pressed")
 	
 	take_map()
 	update_quota_text()
+	_on_speed_button_pressed()
 	
 	next_day_button.hide()
 	
@@ -55,3 +61,24 @@ func update_quota_text():
 
 func _on_next_day_button_pressed():
 	Global.next_day()
+
+func _on_speed_button_pressed():
+	currentSpeedGame += 1
+	if currentSpeedGame > 2: currentSpeedGame = 0
+	
+	match currentSpeedGame:
+		0:
+			Engine.time_scale = 0.5
+			speed_button.icon = load("res://sprites/buttons/speed_05_button1.png")
+		1:
+			Engine.time_scale = 1.0
+			speed_button.icon = load("res://sprites/buttons/speed_1_button1.png")
+		2:
+			Engine.time_scale = 2.0
+			speed_button.icon = load("res://sprites/buttons/speed_2_button1.png")
+
+func _on_start_simulate():
+	speed_button.show()
+
+func _on_stop_simulate():
+	speed_button.hide()

@@ -3,6 +3,11 @@ extends Node2D
 export(String) var killTo = "human"
 export(PackedScene) var killModuleScene = load("res://scenes/modules/killModule.tscn")
 export(PackedScene) var bloodVisualScene = load("res://scenes/bloodVisual.tscn")
+export(Array) var killSounds = [
+	preload("res://sounds/zombie_kill1.mp3"),
+	preload("res://sounds/zombie_kill2.mp3"),
+	preload("res://sounds/zombie_kill3.mp3")
+]
 
 var canKill: bool = true
 var exceptions: Array = []
@@ -10,6 +15,7 @@ var exceptions: Array = []
 onready var area = $Area2D
 onready var collision_shape = $Area2D/CollisionShape2D
 onready var host: Node2D = get_parent()
+onready var sound = $sound
 
 
 func _ready():
@@ -49,6 +55,10 @@ func _on_body_entered(body: Node2D):
 		bloodVisual.global_position = body.global_position
 		
 		get_tree().get_first_node_in_group("camera").shake()
+		
+		sound.stream = killSounds[randi() % killSounds.size()]
+		sound.volume_db = Global.settings["sound_volume"]+4.0
+		sound.play()
 		
 		body.collision_layer = 4   # = 3 layer
 		if body.is_in_group("human"): body.remove_from_group("human")

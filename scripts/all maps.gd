@@ -7,7 +7,7 @@ func take_random_map(with_unpack: bool = true):
 	
 	for i in get_children():
 		i.hide()
-		if i.name.begins_with("map " + str(Global.day) + " "):
+		if i.name.begins_with("map " + str(Global.day) + " " + "1"):
 			available_maps.append(i)
 	
 	if available_maps.size() == 0:

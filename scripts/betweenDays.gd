@@ -19,7 +19,7 @@ func _ready():
 	yield(get_tree().create_timer(1.0), "timeout")
 	
 	day_label.text = "DAY " + str(Global.day)
-	tween.interpolate_property(day_label, "rect_scale", Vector2.ONE*1.1, Vector2.ONE, 0.2)
+	tween.interpolate_property(day_label, "rect_scale", Vector2.ONE*1.2, Vector2.ONE, 0.5, Tween.TRANS_BOUNCE, Tween.EASE_OUT)
 	tween.start()
 	
 	yield(get_tree().create_timer(1.5), "timeout")

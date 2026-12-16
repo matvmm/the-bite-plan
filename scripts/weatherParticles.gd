@@ -3,6 +3,8 @@ extends Node2D
 func _ready():
 	if !Global.settings["allow_weather"]: return
 	
+	show()
+	
 	var allweathers: Array = []
 	for i in get_children():
 		i.hide()
