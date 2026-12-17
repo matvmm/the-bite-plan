@@ -36,6 +36,7 @@ signal wasInfected
 
 
 func _ready():
+	if host.has_node("Sprite"): host.get_node("Sprite").flip_h = randi() % 2 == 0
 	base_speed = speed
 	base_acceleration = acceleration
 	start_infected = infected

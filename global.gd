@@ -2,35 +2,43 @@
 extends Node
 
 var quotaList: Array = [
-	{   # index: 0
+	{   # index: 0   map 1 1
 		"infected": 2,
 		"plan points": 4,
 	},
-	{   # index: 1
+	{   # index: 1   map 1 2
 		"infected": 1,
 		"plan points": 2,
 	},
-	{   # index: 2
+	{   # index: 2   map 2 1
 		"infected": 2,
 		"plan points": 1,
 	},
-	{   # index: 3
+	{   # index: 3   map 2 2
 		"infected": 3,
 		"plan points": 3,
 	},
-	{   # index: 4
+	{   # index: 4   map 3 1
 		"infected": 2,
 		"plan points": 1,
 	},
-	{   # index: 5
+	{   # index: 5   map 3 2
 		"infected": 1,
 		"plan points": 7,
 	},
-	{   # index: 6
+	{   # index: 6   map 4 1
 		"infected": 1,
 		"plan points": 3,
 	},
-	{   # index: 7
+	{   # index: 7   map 5 1
+		"infected": 1,
+		"plan points": 6,
+	},
+	{   # index: 8   map 5 2
+		"infected": 3,
+		"plan points": 10,
+	},
+	{   # index: 9   map 6 1
 		"infected": 3,
 		"plan points": 10,
 	},
@@ -41,7 +49,7 @@ var quotaTR: Dictionary = {
 }
 
 var simulating: bool = false
-var day: int = 1
+var day: int = 2
 
 # settings
 var settings: Dictionary = {

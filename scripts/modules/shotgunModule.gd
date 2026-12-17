@@ -74,6 +74,15 @@ func shoot(body: Node2D):
 		body.get_node("movementModule").stop_run_animation()
 	if body.has_node("killModule"):
 		body.get_node("killModule").canKill = false
+	if host.has_node("messageModule"):
+		var allSays: Array = [
+			"Not today.", "Stay down!",
+			"I SAID STAY BACK!!!",
+			"One less.", "Wrong door, buddy!",
+			"Just another Monday.", "Really?"
+		]
+		host.get_node("messageModule").stop_next_say()
+		host.get_node("messageModule").say(allSays[randi()%allSays.size()], 1.00)
 	
 	var bloodVisual: Node2D = bloodVisualScene.instance()
 	if body.is_in_group("zombie"): bloodVisual.color = Color.green

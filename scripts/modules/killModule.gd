@@ -45,6 +45,9 @@ func _on_body_entered(body: Node2D):
 			body.get_node("movementModule").start_movement()
 		if body.has_node("shotgunModule"):
 			body.get_node("shotgunModule").shootTo = "human"
+		if body.has_node("messageModule"):
+			body.get_node("messageModule").stop_next_say()
+			body.get_node("messageModule").say("[color=red][shake]AAAAaaaa-a-a...", 0.75)
 		if !body.has_node("killModule"):
 			var killModule: Node2D = killModuleScene.instance()
 			body.add_child(killModule)

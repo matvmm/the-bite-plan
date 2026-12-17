@@ -66,7 +66,6 @@ func _on_body_entered(body: Node2D):
 	print("------- body: ", body.name, " groups: ", body.get_groups())
 	
 	if body.is_in_group(reactTo) && host != body:
-		print("()()()()()()()())()------- ")
 		if !check_visibility(body): return
 		
 		if movementModule.has_method("start_movement"):
@@ -88,6 +87,14 @@ func next_target_step():
 	print(host.name, " moving to: ", reactTargetQueue[currentStep])
 	movementModule.target_queue = [reactTargetQueue[currentStep]]
 	movementModule.start_movement()
+	if host.has_node("messageModule"):
+		var allSays: Array = [
+			"Aw f*ck!", "Oh no..",
+			"AAAAAA!!!", "Ah-a!..",
+			"!!!", "ZOMBIE!", "O_O"
+		]
+		host.get_node("messageModule").stop_next_say()
+		host.get_node("messageModule").say(allSays[randi()%allSays.size()], 1.00)
 	
 	currentStep += 1
 
