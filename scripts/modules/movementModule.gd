@@ -187,6 +187,7 @@ func stop_movement():
 	if !Global.simulating: return
 	has_target = false
 	vel = Vector2.ZERO
+	stop_run_animation()
 
 func infect():
 	if isZombie: return
@@ -201,7 +202,7 @@ func uninfect():
 	acceleration = base_acceleration
 	infected = start_infected
 	if host.is_in_group("zombie"): host.remove_from_group("zombie")
-	host.add_to_group("human")
+	if !host.is_in_group("cat"): host.add_to_group("human")
 	host.collision_layer = 8   # = 4 layer
 	if host.has_node("killModule"):
 		host.get_node("killModule").queue_free()

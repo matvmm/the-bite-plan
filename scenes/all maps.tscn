@@ -1,4 +1,4 @@
-[gd_scene load_steps=85 format=2]
+[gd_scene load_steps=89 format=2]
 
 [ext_resource path="res://sprites/tiles/home elements/sofa1.png" type="Texture" id=1]
 [ext_resource path="res://sprites/tiles/home elements/wall_window1.png" type="Texture" id=2]
@@ -24,10 +24,21 @@
 [ext_resource path="res://sprites/tiles/floor/grass1.png" type="Texture" id=22]
 [ext_resource path="res://sprites/tiles/floor/aqua1.png" type="Texture" id=23]
 [ext_resource path="res://sprites/tiles/floor/flowery1.png" type="Texture" id=24]
-[ext_resource path="res://sprites/tiles/home elements/arrow1.png" type="Texture" id=25]
 [ext_resource path="res://scripts/tiles/hideOnStartSimulate.gd" type="Script" id=26]
 [ext_resource path="res://scenes/modules/shotgunModule.tscn" type="PackedScene" id=27]
 [ext_resource path="res://sprites/tiles/home elements/boxes1.png" type="Texture" id=28]
+[ext_resource path="res://sprites/other/point_tut2.png" type="Texture" id=29]
+[ext_resource path="res://themefiles/fonts/PixelOperator8.ttf" type="DynamicFontData" id=30]
+[ext_resource path="res://sprites/other/point_tut1.png" type="Texture" id=31]
+
+[sub_resource type="DynamicFont" id=58]
+size = 4
+outline_size = 1
+outline_color = Color( 0, 0, 0, 0.5 )
+font_data = ExtResource( 30 )
+
+[sub_resource type="CircleShape2D" id=57]
+radius = 42.0
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 76, 36 )
@@ -202,6 +213,96 @@ radius = 64.0
 [node name="all maps" type="Node2D"]
 script = ExtResource( 15 )
 
+[node name="map 0 1" type="Node2D" parent="."]
+
+[node name="floor" type="Node2D" parent="map 0 1"]
+z_index = -3
+script = ExtResource( 21 )
+
+[node name="floor sprite0" type="TextureRect" parent="map 0 1/floor"]
+modulate = Color( 0.1, 0.1, 0.1, 1 )
+margin_left = -240.0
+margin_top = -240.0
+margin_right = 240.0
+margin_bottom = 240.0
+rect_pivot_offset = Vector2( 240, 240 )
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="pointtut1" type="Sprite" parent="map 0 1/floor"]
+position = Vector2( -14, -30 )
+texture = ExtResource( 29 )
+
+[node name="texttut1" type="Label" parent="map 0 1/floor"]
+margin_left = -100.0
+margin_top = -50.0
+margin_right = -22.0
+margin_bottom = -11.0
+custom_fonts/font = SubResource( 58 )
+text = "Click on this zombie ..."
+align = 2
+valign = 1
+
+[node name="pointtut2" type="Sprite" parent="map 0 1/floor"]
+position = Vector2( 13, 18 )
+rotation = 3.14159
+texture = ExtResource( 29 )
+
+[node name="texttut2" type="Label" parent="map 0 1/floor"]
+margin_left = 20.0
+margin_top = -2.0
+margin_right = 98.0
+margin_bottom = 37.0
+custom_fonts/font = SubResource( 58 )
+text = "and place
+a marker there!"
+valign = 1
+
+[node name="objects" type="Node2D" parent="map 0 1"]
+
+[node name="YSort" type="YSort" parent="map 0 1"]
+
+[node name="base_zombie" parent="map 0 1/YSort" instance=ExtResource( 18 )]
+position = Vector2( 0, -24 )
+
+[node name="base_human2" parent="map 0 1/YSort" instance=ExtResource( 17 )]
+position = Vector2( 0, 24 )
+
+[node name="movementModule" parent="map 0 1/YSort/base_human2" index="3"]
+speed = 95.0
+
+[node name="messageModule" parent="map 0 1/YSort/base_human2" index="4"]
+allSays = [ {
+"text": "PLEASE DON'T KILL ME!!!",
+"time": 2.0
+}, {
+"text": "PLEASE!!!",
+"time": 1.0
+}, {
+"text": "I WILL DO ANYTHING!!!",
+"time": 2.0
+}, {
+"text": "",
+"time": 0.0
+}, {
+"text": "",
+"time": 0.0
+}, {
+"text": "",
+"time": 0.0
+} ]
+
+[node name="reactionArea" parent="map 0 1/YSort/base_human2" instance=ExtResource( 16 )]
+
+[node name="CollisionShape2D" parent="map 0 1/YSort/base_human2/reactionArea/Area2D" index="0"]
+shape = SubResource( 57 )
+
+[node name="quota" type="Node" parent="map 0 1"]
+script = ExtResource( 19 )
+quotaIndex = 0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="map 0 1"]
+
 [node name="map 1 1" type="Node2D" parent="."]
 visible = false
 
@@ -219,6 +320,66 @@ rect_pivot_offset = Vector2( 240, 240 )
 mouse_filter = 2
 texture = ExtResource( 4 )
 stretch_mode = 2
+
+[node name="pointtut2" type="Sprite" parent="map 1 1/floor"]
+position = Vector2( -36, 35 )
+z_index = 9
+texture = ExtResource( 31 )
+script = ExtResource( 26 )
+
+[node name="texttut1" type="Label" parent="map 1 1/floor/pointtut2"]
+margin_left = 6.50001
+margin_top = -18.5
+margin_right = 84.5
+margin_bottom = 20.5
+custom_fonts/font = SubResource( 58 )
+text = "Place marker there!"
+valign = 1
+
+[node name="pointtut3" type="Sprite" parent="map 1 1/floor"]
+position = Vector2( -22, -18 )
+z_index = 1
+texture = ExtResource( 31 )
+script = ExtResource( 26 )
+
+[node name="texttut1" type="Label" parent="map 1 1/floor/pointtut3"]
+margin_left = -37.5
+margin_top = -8.50001
+margin_right = 40.5
+margin_bottom = 30.5
+custom_fonts/font = SubResource( 58 )
+text = "Then there!"
+align = 1
+
+[node name="pointtut4" type="Sprite" parent="map 1 1/floor"]
+position = Vector2( 25, -18 )
+z_index = 1
+texture = ExtResource( 31 )
+script = ExtResource( 26 )
+
+[node name="texttut1" type="Label" parent="map 1 1/floor/pointtut4"]
+margin_left = -37.5
+margin_top = -8.50001
+margin_right = 40.5
+margin_bottom = 30.5
+custom_fonts/font = SubResource( 58 )
+text = "There..."
+align = 1
+
+[node name="pointtut5" type="Sprite" parent="map 1 1/floor"]
+position = Vector2( 62, 29 )
+z_index = 1
+texture = ExtResource( 31 )
+script = ExtResource( 26 )
+
+[node name="texttut1" type="Label" parent="map 1 1/floor/pointtut5"]
+margin_left = -37.5
+margin_top = -8.50001
+margin_right = 40.5
+margin_bottom = 30.5
+custom_fonts/font = SubResource( 58 )
+text = "And there!"
+align = 1
 
 [node name="walls" type="Node2D" parent="map 1 1"]
 
@@ -534,7 +695,7 @@ position = Vector2( 8, 11 )
 
 [node name="quota" type="Node" parent="map 1 1"]
 script = ExtResource( 19 )
-quotaIndex = 0
+quotaIndex = 1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="map 1 1"]
 color = Color( 0.619608, 0.745098, 0.952941, 1 )
@@ -788,7 +949,7 @@ position = Vector2( -71, -5 )
 
 [node name="quota" type="Node" parent="map 1 2"]
 script = ExtResource( 19 )
-quotaIndex = 1
+quotaIndex = 2
 
 [node name="CanvasModulate" type="CanvasModulate" parent="map 1 2"]
 color = Color( 0.964706, 0.956863, 0.729412, 1 )
@@ -1004,11 +1165,11 @@ speed = 95.0
 
 [node name="messageModule" parent="map 2 1/YSort/base_human" index="4"]
 allSays = [ {
-"text": "Why are we lugging these boxes around?",
-"time": 5.0
+"text": "It’s strange - these boxes are light, yet they pay a lot for them.",
+"time": 7.0
 }, {
-"text": "",
-"time": 0.0
+"text": "Wait, why is powder spilling out of them? Is this actually legal?",
+"time": 6.0
 }, {
 "text": "",
 "time": 0.0
@@ -1043,16 +1204,16 @@ speed = 95.0
 [node name="messageModule" parent="map 2 1/YSort/base_human2" index="4"]
 allSays = [ {
 "text": ".",
-"time": 5.5
+"time": 13.0
 }, {
-"text": "[wave]hm..",
-"time": 1.0
-}, {
-"text": "That guy promised some good money.",
+"text": "Shh! As long as they’re paying us for this...",
 "time": 4.0
 }, {
-"text": "So just endure it!",
-"time": 2.0
+"text": "We won’t be concerned with the question of legality.",
+"time": 5.0
+}, {
+"text": "",
+"time": 0.0
 }, {
 "text": "",
 "time": 0.0
@@ -1074,7 +1235,7 @@ position = Vector2( 72, -4 )
 
 [node name="quota" type="Node" parent="map 2 1"]
 script = ExtResource( 19 )
-quotaIndex = 2
+quotaIndex = 3
 
 [node name="CanvasModulate" type="CanvasModulate" parent="map 2 1"]
 color = Color( 0.670588, 0.619608, 0.909804, 1 )
@@ -1352,7 +1513,7 @@ rotation = -1.48353
 
 [node name="quota" type="Node" parent="map 2 2"]
 script = ExtResource( 19 )
-quotaIndex = 3
+quotaIndex = 4
 
 [node name="CanvasModulate" type="CanvasModulate" parent="map 2 2"]
 color = Color( 0.921569, 0.427451, 0.509804, 1 )
@@ -1374,6 +1535,28 @@ rect_pivot_offset = Vector2( 240, 240 )
 mouse_filter = 2
 texture = ExtResource( 4 )
 stretch_mode = 2
+
+[node name="pointtut1" type="Sprite" parent="map 3 1/floor"]
+position = Vector2( 4, -54 )
+rotation = 1.5708
+texture = ExtResource( 29 )
+script = ExtResource( 26 )
+
+[node name="texttut1" type="Label" parent="map 3 1/floor"]
+margin_left = -47.5
+margin_top = -84.5
+margin_right = 30.5
+margin_bottom = -45.5
+custom_fonts/font = SubResource( 58 )
+text = "go here or here!"
+align = 1
+valign = 1
+
+[node name="pointtut2" type="Sprite" parent="map 3 1/floor"]
+position = Vector2( -26, -77 )
+rotation = -1.5708
+texture = ExtResource( 29 )
+script = ExtResource( 26 )
 
 [node name="walls" type="Node2D" parent="map 3 1"]
 
@@ -1567,19 +1750,6 @@ texture = ExtResource( 24 )
 position = Vector2( -44, -47 )
 texture = ExtResource( 23 )
 
-[node name="arrow1" type="Sprite" parent="map 3 1/objects"]
-modulate = Color( 0.968627, 1, 0, 1 )
-position = Vector2( 4, -55 )
-texture = ExtResource( 25 )
-script = ExtResource( 26 )
-
-[node name="arrow2" type="Sprite" parent="map 3 1/objects"]
-modulate = Color( 0.968627, 1, 0, 1 )
-position = Vector2( -26, -74 )
-rotation = 3.14159
-texture = ExtResource( 25 )
-script = ExtResource( 26 )
-
 [node name="ceiling" type="Node2D" parent="map 3 1"]
 visible = false
 z_index = 1
@@ -1760,7 +1930,7 @@ position = Vector2( -100, 1000 )
 
 [node name="quota" type="Node" parent="map 3 1"]
 script = ExtResource( 19 )
-quotaIndex = 5
+quotaIndex = 6
 
 [node name="CanvasModulate" type="CanvasModulate" parent="map 3 1"]
 color = Color( 0.956863, 0.941176, 0.552941, 1 )
@@ -1828,7 +1998,7 @@ position = Vector2( 0, 64 )
 
 [node name="quota" type="Node" parent="map 3 2"]
 script = ExtResource( 19 )
-quotaIndex = 4
+quotaIndex = 5
 
 [node name="CanvasModulate" type="CanvasModulate" parent="map 3 2"]
 color = Color( 0.513726, 0.917647, 0.537255, 1 )
@@ -1899,7 +2069,7 @@ shape = SubResource( 40 )
 
 [node name="quota" type="Node" parent="map 4 1"]
 script = ExtResource( 19 )
-quotaIndex = 6
+quotaIndex = 7
 
 [node name="CanvasModulate" type="CanvasModulate" parent="map 4 1"]
 color = Color( 0.905882, 0.941176, 0.568627, 1 )
@@ -2109,12 +2279,13 @@ shape = SubResource( 56 )
 
 [node name="quota" type="Node" parent="map 5 1"]
 script = ExtResource( 19 )
-quotaIndex = 7
+quotaIndex = 8
 
 [node name="CanvasModulate" type="CanvasModulate" parent="map 5 1"]
 color = Color( 0.952941, 0.941176, 0.643137, 1 )
 
 [node name="map 6 1" type="Node2D" parent="."]
+visible = false
 
 [node name="floor" type="Node2D" parent="map 6 1"]
 position = Vector2( -16, 0 )
@@ -2534,12 +2705,14 @@ position = Vector2( 0, -74 )
 
 [node name="quota" type="Node" parent="map 6 1"]
 script = ExtResource( 19 )
-quotaIndex = 9
+quotaIndex = 10
 
 [node name="CanvasModulate" type="CanvasModulate" parent="map 6 1"]
 position = Vector2( -16, 0 )
 color = Color( 0.956863, 0.552941, 0.760784, 1 )
 
+[editable path="map 0 1/YSort/base_human2"]
+[editable path="map 0 1/YSort/base_human2/reactionArea"]
 [editable path="map 1 1/YSort/base_human"]
 [editable path="map 1 1/YSort/base_human/reactionArea"]
 [editable path="map 1 1/YSort/base_human2"]

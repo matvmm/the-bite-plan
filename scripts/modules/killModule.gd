@@ -35,7 +35,7 @@ func _on_body_entered(body: Node2D):
 		if body.has_node("movementModule"): if body.get_node("movementModule").infected: return
 		
 		if body.has_node("Sprite"): 
-			body.get_node("Sprite").texture = preload("res://sprites/zombies/zombie_wb_1.png")
+			body.get_node("Sprite").texture = load("res://sprites/zombies/zombie_wb_1.png")
 		if body.has_node("reactionArea"):
 			body.get_node("reactionArea")._stop_simulate()
 		if body.has_node("movementModule"):

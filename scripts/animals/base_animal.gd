@@ -1,0 +1,13 @@
+# -- animal.gd -- #
+extends KinematicBody2D
+
+var base_texture: Texture
+
+onready var sprite = $Sprite
+
+
+func _init():
+	add_to_group("cat")
+
+func _ready():
+	base_texture = sprite.texture
