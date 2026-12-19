@@ -46,6 +46,26 @@ var quotaList: Array = [
 		"infected": 3,
 		"plan points": 10,
 	},
+	{   # index: 11   map 6 2
+		"infected": 3,
+		"plan points": 10,
+	},
+	{   # index: 12   map 7 1
+		"infected": 1,
+		"plan points": 3,
+	},
+	{   # index: 13   map 8 1
+		"infected": 2,
+		"plan points": 3,
+	},
+	{   # index: 14   map 8 2
+		"infected": 2,
+		"plan points": 3,
+	},
+	{   # index: 15   map 9 1
+		"infected": 0,
+		"plan points": 0,
+	},
 ]
 var quotaTR: Dictionary = {
 	"infected": "Infected: %d / %d",
@@ -156,6 +176,8 @@ func _input(event):
 		get_tree().change_scene(get_tree().current_scene.filename)
 	elif event.is_action_pressed("QUIT"):
 		get_tree().quit()
+	if event.is_action_pressed("FULLSCREEN"):
+		OS.window_fullscreen = not OS.window_fullscreen
 
 func _ready():
 	connect("stopSimulate", self, "reset_quota_stats")

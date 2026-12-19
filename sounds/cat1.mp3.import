@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/cat1.mp3-fe0f24bb63fb3890dafad31fac7a1ff7.mp3str"
+
+[deps]
+
+source_file="res://sounds/cat1.mp3"
+dest_files=[ "res://.import/cat1.mp3-fe0f24bb63fb3890dafad31fac7a1ff7.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0
