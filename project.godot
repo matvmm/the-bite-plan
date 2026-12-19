@@ -11,8 +11,10 @@ config_version=4
 [application]
 
 config/name="The Bite Plan"
-run/main_scene="res://scenes/main.tscn"
-config/icon="res://sprites/zombies/zombie_1.png"
+run/main_scene="res://scenes/intro.tscn"
+boot_splash/image="res://sprites/itchio/background3.png"
+boot_splash/use_filter=false
+config/icon="res://sprites/itchio/icon1.png"
 
 [autoload]
 

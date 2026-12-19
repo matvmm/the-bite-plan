@@ -224,6 +224,7 @@ radius = 24.0
 script = ExtResource( 15 )
 
 [node name="map 0 1" type="Node2D" parent="."]
+visible = false
 
 [node name="floor" type="Node2D" parent="map 0 1"]
 z_index = -3
@@ -269,6 +270,7 @@ a marker there!"
 valign = 1
 
 [node name="texttut3" type="Label" parent="map 0 1/floor"]
+visible = false
 margin_left = -54.0
 margin_top = 28.0
 margin_right = 54.0
@@ -283,7 +285,7 @@ valign = 1
 [node name="YSort" type="YSort" parent="map 0 1"]
 
 [node name="base_zombie" parent="map 0 1/YSort" instance=ExtResource( 18 )]
-position = Vector2( 0, -24 )
+position = Vector2( 0, -16 )
 
 [node name="base_human2" parent="map 0 1/YSort" instance=ExtResource( 17 )]
 position = Vector2( 0, 24 )
@@ -3073,14 +3075,13 @@ quotaIndex = 13
 [node name="CanvasModulate" type="CanvasModulate" parent="map 8 1"]
 color = Color( 0.964706, 0.956863, 0.729412, 1 )
 
-[node name="map 9 1" type="Node2D" parent="."]
-visible = false
+[node name="map end" type="Node2D" parent="."]
 
-[node name="floor" type="Node2D" parent="map 9 1"]
+[node name="floor" type="Node2D" parent="map end"]
 z_index = -3
 script = ExtResource( 21 )
 
-[node name="floor sprite0" type="TextureRect" parent="map 9 1/floor"]
+[node name="floor sprite0" type="TextureRect" parent="map end/floor"]
 modulate = Color( 0.1, 0.1, 0.1, 1 )
 margin_left = -240.0
 margin_top = -240.0
@@ -3090,29 +3091,38 @@ rect_pivot_offset = Vector2( 240, 240 )
 mouse_filter = 2
 stretch_mode = 2
 
-[node name="texttut1" type="Label" parent="map 9 1/floor"]
+[node name="texttut1" type="Label" parent="map end/floor"]
 margin_left = -39.0
-margin_top = 8.0
+margin_top = -48.0
 margin_right = 39.0
-margin_bottom = 47.0
+margin_bottom = -9.0
 custom_fonts/font = SubResource( 58 )
 text = "Thanks for playing!
 (idk how end game lol)"
 align = 1
 valign = 1
 
-[node name="objects" type="Node2D" parent="map 9 1"]
+[node name="texttut2" type="Label" parent="map end/floor"]
+margin_left = -39.0
+margin_top = 14.0
+margin_right = 39.0
+margin_bottom = 53.0
+custom_fonts/font = SubResource( 58 )
+text = "If you enjoyed the game, please rate it and comment - this will help it reach even more people!"
+align = 1
+valign = 1
+autowrap = true
 
-[node name="YSort" type="YSort" parent="map 9 1"]
+[node name="objects" type="Node2D" parent="map end"]
 
-[node name="base_animal" parent="map 9 1/YSort" instance=ExtResource( 25 )]
+[node name="YSort" type="YSort" parent="map end"]
 
-[node name="quota" type="Node" parent="map 9 1"]
+[node name="base_animal" parent="map end/YSort" instance=ExtResource( 25 )]
+
+[node name="quota" type="Node" parent="map end"]
 script = ExtResource( 19 )
-quotaIndex = 15
 
-[node name="CanvasModulate" type="CanvasModulate" parent="map 9 1"]
-color = Color( 0.513726, 0.917647, 0.537255, 1 )
+[node name="CanvasModulate" type="CanvasModulate" parent="map end"]
 
 [editable path="map 0 1/YSort/base_human2"]
 [editable path="map 0 1/YSort/base_human2/reactionArea"]

@@ -33,9 +33,15 @@ func take_map():
 	allmaps.take_random_map(true)
 	if get_node_or_null("map"):
 		if get_node("map").get_node_or_null("quota"):
+			if get_node("map").get_node("quota").quotaIndex == -1:
+				currentQuotaIndex = -1
+				quota_label.hide()
+				return
 			currentQuotaIndex = get_node("map").get_node("quota").quotaIndex
 
 func update_quota_text():
+	if currentQuotaIndex == -1: return
+	
 	var current = Global.get_current_quota_states()
 	var lines = PoolStringArray()
 	for i in Global.quotaList[currentQuotaIndex]:

@@ -73,7 +73,7 @@ var quotaTR: Dictionary = {
 }
 
 var simulating: bool = false
-var day: int = 0
+var day: int = 99
 
 # settings
 var settings: Dictionary = {
