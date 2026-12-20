@@ -1,7 +1,7 @@
 extends Node2D
 
 func _ready():
-	if !Global.settings["allow_weather"]: return
+	if !Global.settings["show_weather"]: return
 	
 	show()
 	

@@ -1,0 +1,109 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://sprites/buttons/checkbutton_1.png" type="Texture" id=1]
+[ext_resource path="res://scripts/settings.gd" type="Script" id=2]
+[ext_resource path="res://sprites/buttons/checkbutton_2.png" type="Texture" id=3]
+
+[sub_resource type="StyleBoxEmpty" id=1]
+
+[sub_resource type="StyleBoxEmpty" id=2]
+
+[sub_resource type="StyleBoxEmpty" id=3]
+
+[node name="settings" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 2 )
+
+[node name="vbox" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -64.0
+margin_right = 64.0
+rect_min_size = Vector2( 128, 0 )
+alignment = 1
+
+[node name="show_blood_checkbutton" type="CheckButton" parent="vbox"]
+margin_top = 94.0
+margin_right = 128.0
+margin_bottom = 102.0
+custom_icons/off = ExtResource( 1 )
+custom_icons/on_disabled = ExtResource( 1 )
+custom_icons/on = ExtResource( 3 )
+custom_icons/off_disabled = ExtResource( 3 )
+custom_styles/hover = SubResource( 1 )
+custom_styles/pressed = SubResource( 1 )
+custom_styles/focus = SubResource( 1 )
+custom_styles/disabled = SubResource( 1 )
+custom_styles/hover_pressed = SubResource( 1 )
+custom_styles/normal = SubResource( 1 )
+pressed = true
+text = "Show blood"
+
+[node name="show_weather_checkbutton" type="CheckButton" parent="vbox"]
+margin_top = 106.0
+margin_right = 128.0
+margin_bottom = 114.0
+custom_icons/off = ExtResource( 1 )
+custom_icons/on_disabled = ExtResource( 1 )
+custom_icons/on = ExtResource( 3 )
+custom_icons/off_disabled = ExtResource( 3 )
+custom_styles/hover = SubResource( 1 )
+custom_styles/pressed = SubResource( 1 )
+custom_styles/focus = SubResource( 1 )
+custom_styles/disabled = SubResource( 1 )
+custom_styles/hover_pressed = SubResource( 1 )
+custom_styles/normal = SubResource( 1 )
+pressed = true
+text = "Show weather"
+
+[node name="show_crt_shader_checkbutton" type="CheckButton" parent="vbox"]
+margin_top = 118.0
+margin_right = 128.0
+margin_bottom = 126.0
+custom_icons/off = ExtResource( 1 )
+custom_icons/on_disabled = ExtResource( 1 )
+custom_icons/on = ExtResource( 3 )
+custom_icons/off_disabled = ExtResource( 3 )
+custom_styles/hover = SubResource( 1 )
+custom_styles/pressed = SubResource( 1 )
+custom_styles/focus = SubResource( 1 )
+custom_styles/disabled = SubResource( 1 )
+custom_styles/hover_pressed = SubResource( 1 )
+custom_styles/normal = SubResource( 1 )
+pressed = true
+text = "Show CRT shader"
+
+[node name="sep" type="HSeparator" parent="vbox"]
+margin_top = 130.0
+margin_right = 128.0
+margin_bottom = 134.0
+custom_constants/separation = 4
+custom_styles/separator = SubResource( 2 )
+
+[node name="done_button" type="Button" parent="vbox"]
+margin_top = 138.0
+margin_right = 128.0
+margin_bottom = 146.0
+custom_styles/hover = SubResource( 3 )
+custom_styles/pressed = SubResource( 3 )
+custom_styles/focus = SubResource( 3 )
+custom_styles/disabled = SubResource( 3 )
+custom_styles/normal = SubResource( 3 )
+text = "Done"
+flat = true
+clip_text = true
+
+[node name="ver" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -235.0
+margin_top = -13.0
+margin_right = -5.0
+margin_bottom = -5.0
+text = "ver"
+align = 2
+valign = 2

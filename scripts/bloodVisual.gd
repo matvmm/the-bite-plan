@@ -8,6 +8,10 @@ onready var tween = $Tween
 
 
 func _ready():
+	if !Global.settings["show_blood"]:
+		queue_free()
+		return
+	
 	randomize()
 	Global.connect("stopSimulate", self, "_on_stop_simulate")
 	

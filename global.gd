@@ -1,6 +1,10 @@
 # -- global.gd --
 extends Node
 
+var ver: String = "ver1d1"
+
+
+
 var quotaList: Array = [
 	{   # index: 0   map 0 1
 		"infected": 1,
@@ -73,18 +77,22 @@ var quotaTR: Dictionary = {
 }
 
 var simulating: bool = false
-var day: int = 99
+var day: int = 0
 
 # settings
 var settings: Dictionary = {
 	"sound_volume": 0.0,
-	"music_volume": 0.0,
-	"allow_weather": true,
+	"music_volume": -5.0,
+	"show_weather": true,
 	"show_zones": false,
+	"show_blood": true,
+	"show_crt_shader": true,
 }
 
 # quota stats
 var infected: int = 0
+
+onready var music: AudioStreamPlayer
 
 signal startSimulate
 signal stopSimulate
@@ -183,3 +191,9 @@ func _ready():
 	connect("stopSimulate", self, "reset_quota_stats")
 	if get_os() == "mobile":
 		get_tree().set_screen_stretch(SceneTree.STRETCH_MODE_2D, SceneTree.STRETCH_ASPECT_EXPAND, Vector2(320, 240), 1.5)
+	
+	music = AudioStreamPlayer.new()
+	add_child(music)
+	music.stream = preload("res://sounds/music1.mp3")
+	music.volume_db = settings["music_volume"]
+	music.play()

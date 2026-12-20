@@ -20,7 +20,7 @@ func _ready():
 	show()
 	hvs_texturerect.modulate.a = 0.0
 	shadow_texturerect.show()
-	shader_colorrect.show()
+	if Global.settings["show_crt_shader"]: shader_colorrect.show()
 	hvs_texturerect.show()
 
 func _on_start_button_pressed():
