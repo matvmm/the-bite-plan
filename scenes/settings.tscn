@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://sprites/buttons/checkbutton_1.png" type="Texture" id=1]
 [ext_resource path="res://scripts/settings.gd" type="Script" id=2]
@@ -6,9 +6,35 @@
 
 [sub_resource type="StyleBoxEmpty" id=1]
 
+[sub_resource type="Gradient" id=4]
+offsets = PoolRealArray( 0.823529 )
+colors = PoolColorArray( 0.72549, 0.72549, 0.72549, 1 )
+
+[sub_resource type="GradientTexture2D" id=5]
+gradient = SubResource( 4 )
+width = 8
+height = 10
+
+[sub_resource type="StyleBoxFlat" id=6]
+bg_color = Color( 0, 0, 0, 1 )
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color( 1, 1, 1, 1 )
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id=7]
+
+[sub_resource type="StyleBoxEmpty" id=8]
+
 [sub_resource type="StyleBoxEmpty" id=2]
 
 [sub_resource type="StyleBoxEmpty" id=3]
+
+[sub_resource type="StyleBoxEmpty" id=9]
 
 [node name="settings" type="Control"]
 anchor_right = 1.0
@@ -19,15 +45,15 @@ script = ExtResource( 2 )
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -64.0
-margin_right = 64.0
-rect_min_size = Vector2( 128, 0 )
+margin_left = -80.0
+margin_right = 80.0
+rect_min_size = Vector2( 160, 0 )
 alignment = 1
 
 [node name="show_blood_checkbutton" type="CheckButton" parent="vbox"]
-margin_top = 94.0
-margin_right = 128.0
-margin_bottom = 102.0
+margin_top = 80.0
+margin_right = 160.0
+margin_bottom = 88.0
 custom_icons/off = ExtResource( 1 )
 custom_icons/on_disabled = ExtResource( 1 )
 custom_icons/on = ExtResource( 3 )
@@ -42,9 +68,9 @@ pressed = true
 text = "Show blood"
 
 [node name="show_weather_checkbutton" type="CheckButton" parent="vbox"]
-margin_top = 106.0
-margin_right = 128.0
-margin_bottom = 114.0
+margin_top = 92.0
+margin_right = 160.0
+margin_bottom = 100.0
 custom_icons/off = ExtResource( 1 )
 custom_icons/on_disabled = ExtResource( 1 )
 custom_icons/on = ExtResource( 3 )
@@ -59,9 +85,9 @@ pressed = true
 text = "Show weather"
 
 [node name="show_crt_shader_checkbutton" type="CheckButton" parent="vbox"]
-margin_top = 118.0
-margin_right = 128.0
-margin_bottom = 126.0
+margin_top = 104.0
+margin_right = 160.0
+margin_bottom = 112.0
 custom_icons/off = ExtResource( 1 )
 custom_icons/on_disabled = ExtResource( 1 )
 custom_icons/on = ExtResource( 3 )
@@ -75,17 +101,70 @@ custom_styles/normal = SubResource( 1 )
 pressed = true
 text = "Show CRT shader"
 
-[node name="sep" type="HSeparator" parent="vbox"]
+[node name="sound_volume" type="HBoxContainer" parent="vbox"]
+margin_top = 116.0
+margin_right = 160.0
+margin_bottom = 126.0
+
+[node name="Label" type="Label" parent="vbox/sound_volume"]
+margin_top = 1.0
+margin_right = 35.0
+margin_bottom = 9.0
+text = "Sound"
+
+[node name="sound_volume_slider" type="HSlider" parent="vbox/sound_volume"]
+margin_left = 39.0
+margin_right = 160.0
+margin_bottom = 10.0
+size_flags_horizontal = 3
+custom_icons/tick = SubResource( 5 )
+custom_icons/grabber_disabled = SubResource( 5 )
+custom_icons/grabber_highlight = SubResource( 5 )
+custom_icons/grabber = SubResource( 5 )
+custom_styles/slider = SubResource( 6 )
+custom_styles/grabber_area_highlight = SubResource( 7 )
+custom_styles/grabber_area = SubResource( 8 )
+min_value = -20.0
+max_value = 20.0
+
+[node name="music_volume" type="HBoxContainer" parent="vbox"]
 margin_top = 130.0
-margin_right = 128.0
-margin_bottom = 134.0
+margin_right = 160.0
+margin_bottom = 140.0
+
+[node name="Label" type="Label" parent="vbox/music_volume"]
+margin_top = 1.0
+margin_right = 35.0
+margin_bottom = 9.0
+text = "Music"
+
+[node name="music_volume_slider" type="HSlider" parent="vbox/music_volume"]
+margin_left = 39.0
+margin_right = 160.0
+margin_bottom = 10.0
+size_flags_horizontal = 3
+custom_icons/tick = SubResource( 5 )
+custom_icons/grabber_disabled = SubResource( 5 )
+custom_icons/grabber_highlight = SubResource( 5 )
+custom_icons/grabber = SubResource( 5 )
+custom_styles/slider = SubResource( 6 )
+custom_styles/grabber_area_highlight = SubResource( 7 )
+custom_styles/grabber_area = SubResource( 8 )
+min_value = -20.0
+max_value = 20.0
+value = -10.0
+
+[node name="sep" type="HSeparator" parent="vbox"]
+margin_top = 144.0
+margin_right = 160.0
+margin_bottom = 148.0
 custom_constants/separation = 4
 custom_styles/separator = SubResource( 2 )
 
 [node name="done_button" type="Button" parent="vbox"]
-margin_top = 138.0
-margin_right = 128.0
-margin_bottom = 146.0
+margin_top = 152.0
+margin_right = 160.0
+margin_bottom = 160.0
 custom_styles/hover = SubResource( 3 )
 custom_styles/pressed = SubResource( 3 )
 custom_styles/focus = SubResource( 3 )
@@ -94,6 +173,24 @@ custom_styles/normal = SubResource( 3 )
 text = "Done"
 flat = true
 clip_text = true
+
+[node name="reset_saves_button" type="Button" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -64.0
+margin_top = 97.0
+margin_right = 64.0
+margin_bottom = 111.0
+custom_colors/font_color = Color( 1, 0, 0, 1 )
+custom_styles/hover = SubResource( 9 )
+custom_styles/pressed = SubResource( 9 )
+custom_styles/focus = SubResource( 9 )
+custom_styles/disabled = SubResource( 9 )
+custom_styles/normal = SubResource( 9 )
+text = "RESET SAVES"
+flat = true
 
 [node name="ver" type="Label" parent="."]
 anchor_left = 1.0

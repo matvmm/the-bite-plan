@@ -11,6 +11,7 @@ onready var tween = $Tween
 
 
 func _ready():
+	connect("updateSettings", self, "_on_update_settings")
 	startButton.connect("pressed", self, "_on_start_button_pressed")
 	remove_plan_points_button.connect("pressed", self, "_on_remove_plan_points_button_pressed")
 	Global.connect("zombieSelected", self, "_on_zombie_selected")
@@ -20,8 +21,11 @@ func _ready():
 	show()
 	hvs_texturerect.modulate.a = 0.0
 	shadow_texturerect.show()
-	if Global.settings["show_crt_shader"]: shader_colorrect.show()
+	_on_update_settings()
 	hvs_texturerect.show()
+
+func _on_update_settings():
+	shader_colorrect.visible = true if Global.settings["show_crt_shader"] else false
 
 func _on_start_button_pressed():
 	Global.simulating = not Global.simulating

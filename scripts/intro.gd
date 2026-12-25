@@ -14,6 +14,7 @@ onready var settings = $settings
 
 
 func _ready():
+	SaveManager.load_game()
 	settings.connect("done", self, "show_messages")
 
 func show_messages():

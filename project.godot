@@ -19,6 +19,7 @@ config/icon="res://sprites/itchio/icon1.png"
 [autoload]
 
 Global="*res://global.gd"
+SaveManager="*res://saveManager.gd"
 
 [display]
 

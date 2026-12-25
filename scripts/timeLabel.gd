@@ -11,6 +11,7 @@ func _ready():
 	Global.connect("startSimulate", self, "start_counters")
 	Global.connect("stopSimulate", self, "reset_counters")
 	Global.connect("completed", self, "stop_counters")
+	Global.connect("completed", self, "completed")
 	reset_counters()
 
 func start_counters():
@@ -33,3 +34,12 @@ func _on_timeout():
 		timeMS = 0
 	
 	text = str(timeS) + "." + str(timeMS) + " s"
+
+func completed():
+	Global.stats["timeS"] = timeS
+	Global.stats["timeMS"] = timeMS
+	Global.stats["total_timeS"] += timeS
+	Global.stats["total_timeMS"] += timeMS
+	while Global.stats["total_timeMS"] > 9:
+		Global.stats["total_timeMS"] -= 10
+		Global.stats["total_timeS"] += 1

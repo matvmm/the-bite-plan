@@ -1,7 +1,7 @@
 # -- global.gd --
 extends Node
 
-var ver: String = "ver1d1"
+var ver: String = "ver1d2"
 
 
 
@@ -78,16 +78,24 @@ var quotaTR: Dictionary = {
 
 var simulating: bool = false
 var day: int = 0
+var stats: Dictionary = {
+	"timeS": 0,
+	"timeMS": 0,
+	"total_timeS": 0,
+	"total_timeMS": 0,
+}
 
 # settings
 var settings: Dictionary = {
 	"sound_volume": 0.0,
-	"music_volume": -5.0,
+	"music_volume": -10.0,
 	"show_weather": true,
 	"show_zones": false,
 	"show_blood": true,
 	"show_crt_shader": true,
 }
+var defSettings: Dictionary = settings
+signal updateSettings
 
 # quota stats
 var infected: int = 0
@@ -106,6 +114,7 @@ func next_day(with_change_scene: bool = true):
 	simulating = false
 	day += 1
 	reset_quota_stats()
+	SaveManager.set_day(Global.day)
 	
 	if with_change_scene:
 		fade_screen(0.0, 1.0, "res://scenes/betweenDays.tscn")
@@ -188,6 +197,7 @@ func _input(event):
 		OS.window_fullscreen = not OS.window_fullscreen
 
 func _ready():
+	connect("updateSettings", self, "_on_update_settings")
 	connect("stopSimulate", self, "reset_quota_stats")
 	if get_os() == "mobile":
 		get_tree().set_screen_stretch(SceneTree.STRETCH_MODE_2D, SceneTree.STRETCH_ASPECT_EXPAND, Vector2(320, 240), 1.5)
@@ -197,3 +207,6 @@ func _ready():
 	music.stream = preload("res://sounds/music1.mp3")
 	music.volume_db = settings["music_volume"]
 	music.play()
+
+func _on_update_settings():
+	music.volume_db = settings["music_volume"]

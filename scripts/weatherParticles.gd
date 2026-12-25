@@ -1,6 +1,7 @@
 extends Node2D
 
 func _ready():
+	connect("updateSettings", self, "_on_update_settings")
 	if !Global.settings["show_weather"]: return
 	
 	show()
@@ -13,3 +14,6 @@ func _ready():
 	
 	randomize()
 	allweathers[randi() % allweathers.size()].show()
+
+func _on_update_settings():
+	_ready()
