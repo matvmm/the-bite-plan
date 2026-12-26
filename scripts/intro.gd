@@ -11,10 +11,15 @@ var can_show_messages: bool = false
 
 onready var label = $Label
 onready var settings = $settings
+onready var stats_label = $stats
 
 
 func _ready():
 	SaveManager.load_game()
+	stats_label.text = (
+		"Day " + str(Global.day) + "; " +
+		"Total Time: " + str(Global.stats["total_timeS"])+"."+str(Global.stats["total_timeMS"])+"s"
+	)
 	settings.connect("done", self, "show_messages")
 
 func show_messages():

@@ -41,8 +41,6 @@ func done():
 	if music_volume_slider.value == music_volume_slider.min_value: Global.settings["music_volume"] = -99.0
 	
 	SaveManager.save_game()
-	SaveManager.set_day(9)
-	SaveManager.load_game()
 	Global.emit_signal("updateSettings")
 	
 	emit_signal("done")
